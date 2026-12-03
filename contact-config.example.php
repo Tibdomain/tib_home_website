@@ -13,6 +13,9 @@ if (basename((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === basename(__FILE__
  * Never commit `contact-config.php` to Git.
  */
 return [
+    // 'smtp' (default) or 'mail' (uses PHP/IIS built-in mail() configuration)
+    'transport'       => 'smtp',
+
     // SMTP server host:
     // - If using Plesk Mail on the same server: 'localhost' or 'mail.tibeipower.com'
     // - If on GoDaddy shared hosting relay (no auth): 'relay-hosting.secureserver.net', port 25, encryption 'none', smtp_auth false

@@ -298,6 +298,7 @@ if ($fields['message'] === '') {
 }
 
 $config = loadMailConfig();
+$transport = strtolower(trim((string) ($config['transport'] ?? 'smtp')));
 $smtpHost = trim((string) ($config['smtp_host'] ?? ''));
 $smtpPort = (int) ($config['smtp_port'] ?? 587);
 $smtpEncryption = strtolower(trim((string) ($config['smtp_encryption'] ?? 'tls')));
@@ -309,8 +310,11 @@ $fromName = cleanSingleLine((string) ($config['from_name'] ?? 'tibe innovations 
 $toEmail = trim((string) ($config['to_email'] ?? FALLBACK_CONTACT_EMAIL));
 $toName = cleanSingleLine((string) ($config['to_name'] ?? 'Anuj Singh'), 120);
 
-$missingAuth = $smtpAuth && ($smtpUser === '' || $smtpPass === '' || $smtpPass === 'REPLACE_WITH_MAILBOX_PASSWORD');
-if ($smtpHost === '' || $missingAuth || $fromEmail === '' || $toEmail === '') {
+$missingSmtp = $transport !== 'mail' && (
+    $smtpHost === '' ||
+    ($smtpAuth && ($smtpUser === '' || $smtpPass === '' || $smtpPass === 'REPLACE_WITH_MAILBOX_PASSWORD'))
+);
+if ($missingSmtp || $fromEmail === '' || $toEmail === '') {
     error_log('[contact.php] Mail configuration is missing or incomplete.');
     respondError(
         $wantsJson,
@@ -323,23 +327,27 @@ $mail = new PHPMailer(true);
 
 try {
     $mail->CharSet = 'UTF-8';
-    $mail->isSMTP();
-    $mail->Host = $smtpHost;
-    $mail->SMTPAuth = $smtpAuth;
-    if ($smtpAuth) {
-        $mail->Username = $smtpUser;
-        $mail->Password = $smtpPass;
-    }
-    $mail->Port = $smtpPort;
-    $mail->Timeout = 15;
-
-    if ($smtpEncryption === 'none') {
-        $mail->SMTPSecure = '';
-        $mail->SMTPAutoTLS = false;
-    } elseif ($smtpEncryption === 'ssl' || $smtpEncryption === 'smtps' || $smtpPort === 465) {
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+    if ($transport === 'mail') {
+        $mail->isMail();
     } else {
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->isSMTP();
+        $mail->Host = $smtpHost;
+        $mail->SMTPAuth = $smtpAuth;
+        if ($smtpAuth) {
+            $mail->Username = $smtpUser;
+            $mail->Password = $smtpPass;
+        }
+        $mail->Port = $smtpPort;
+        $mail->Timeout = 15;
+
+        if ($smtpEncryption === 'none') {
+            $mail->SMTPSecure = '';
+            $mail->SMTPAutoTLS = false;
+        } elseif ($smtpEncryption === 'ssl' || $smtpEncryption === 'smtps' || $smtpPort === 465) {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+        } else {
+            $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        }
     }
 
     $mail->setFrom($fromEmail, $fromName);

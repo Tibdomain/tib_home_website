@@ -118,6 +118,7 @@ function loadMailConfig(): array
         'smtp_host'       => 'SMTP_HOST',
         'smtp_port'       => 'SMTP_PORT',
         'smtp_encryption' => 'SMTP_ENCRYPTION',
+        'smtp_auth'       => 'SMTP_AUTH',
         'smtp_username'   => 'SMTP_USERNAME',
         'smtp_password'   => 'SMTP_PASSWORD',
         'from_email'      => 'CONTACT_FROM_EMAIL',
@@ -129,7 +130,13 @@ function loadMailConfig(): array
     foreach ($envMap as $key => $envName) {
         $envVal = getenv($envName);
         if ($envVal !== false && $envVal !== '') {
-            $config[$key] = $key === 'smtp_port' ? (int) $envVal : $envVal;
+            if ($key === 'smtp_port') {
+                $config[$key] = (int) $envVal;
+            } elseif ($key === 'smtp_auth') {
+                $config[$key] = filter_var($envVal, FILTER_VALIDATE_BOOLEAN);
+            } else {
+                $config[$key] = $envVal;
+            }
         }
     }
 
@@ -294,6 +301,7 @@ $config = loadMailConfig();
 $smtpHost = trim((string) ($config['smtp_host'] ?? ''));
 $smtpPort = (int) ($config['smtp_port'] ?? 587);
 $smtpEncryption = strtolower(trim((string) ($config['smtp_encryption'] ?? 'tls')));
+$smtpAuth = array_key_exists('smtp_auth', $config) ? (bool) $config['smtp_auth'] : true;
 $smtpUser = trim((string) ($config['smtp_username'] ?? ''));
 $smtpPass = (string) ($config['smtp_password'] ?? '');
 $fromEmail = trim((string) ($config['from_email'] ?? $smtpUser));
@@ -301,7 +309,8 @@ $fromName = cleanSingleLine((string) ($config['from_name'] ?? 'tibe innovations 
 $toEmail = trim((string) ($config['to_email'] ?? FALLBACK_CONTACT_EMAIL));
 $toName = cleanSingleLine((string) ($config['to_name'] ?? 'Anuj Singh'), 120);
 
-if ($smtpHost === '' || $smtpUser === '' || $smtpPass === '' || $smtpPass === 'REPLACE_WITH_MAILBOX_PASSWORD' || $fromEmail === '' || $toEmail === '') {
+$missingAuth = $smtpAuth && ($smtpUser === '' || $smtpPass === '' || $smtpPass === 'REPLACE_WITH_MAILBOX_PASSWORD');
+if ($smtpHost === '' || $missingAuth || $fromEmail === '' || $toEmail === '') {
     error_log('[contact.php] Mail configuration is missing or incomplete.');
     respondError(
         $wantsJson,
@@ -316,17 +325,19 @@ try {
     $mail->CharSet = 'UTF-8';
     $mail->isSMTP();
     $mail->Host = $smtpHost;
-    $mail->SMTPAuth = true;
-    $mail->Username = $smtpUser;
-    $mail->Password = $smtpPass;
+    $mail->SMTPAuth = $smtpAuth;
+    if ($smtpAuth) {
+        $mail->Username = $smtpUser;
+        $mail->Password = $smtpPass;
+    }
     $mail->Port = $smtpPort;
     $mail->Timeout = 15;
 
-    if ($smtpEncryption === 'ssl' || $smtpEncryption === 'smtps' || $smtpPort === 465) {
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-    } elseif ($smtpEncryption === 'none') {
+    if ($smtpEncryption === 'none') {
         $mail->SMTPSecure = '';
         $mail->SMTPAutoTLS = false;
+    } elseif ($smtpEncryption === 'ssl' || $smtpEncryption === 'smtps' || $smtpPort === 465) {
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
     } else {
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     }

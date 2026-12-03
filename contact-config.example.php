@@ -15,16 +15,18 @@ if (basename((string) ($_SERVER['SCRIPT_FILENAME'] ?? '')) === basename(__FILE__
 return [
     // SMTP server host:
     // - If using Plesk Mail on the same server: 'localhost' or 'mail.tibeipower.com'
+    // - If on GoDaddy shared hosting relay (no auth): 'relay-hosting.secureserver.net', port 25, encryption 'none', smtp_auth false
     // - If using Google Workspace / Zoho / Microsoft 365: use their SMTP host
-    'smtp_host'       => 'mail.tibeipower.com',
-    'smtp_port'       => 587,               // 587 for 'tls' (STARTTLS), 465 for 'ssl' (SMTPS)
-    'smtp_encryption' => 'tls',             // 'tls' or 'ssl'
+    'smtp_host'       => 'smtpout.secureserver.net',
+    'smtp_port'       => 465,               // 587 for 'tls' (STARTTLS), 465 for 'ssl' (SMTPS), 25 for 'none'
+    'smtp_encryption' => 'ssl',             // 'tls', 'ssl', or 'none'
+    'smtp_auth'       => true,              // set false only for unauthenticated hosting relay
     'smtp_username'   => 'noreply@tibeipower.com',
     'smtp_password'   => 'REPLACE_WITH_MAILBOX_PASSWORD',
 
-    // Sender & recipient
-    'from_email'      => 'noreply@tibeipower.com',
-    'from_name'       => 'tibe innovations Website',
+    // Sender & recipient (from_email should normally match smtp_username)
+    'from_email'      => 'info@tibeipower.com',
+    'from_name'       => 'tibe innovations Website contact form',
     'to_email'        => 'anuj.singh@tibeipower.com',
     'to_name'         => 'Anuj Singh',
 ];

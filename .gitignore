@@ -1,0 +1,9 @@
+# Local SMTP credentials (create contact-config.php on Plesk directly, never commit it)
+contact-config.php
+.env
+
+# Local archives and OS junk
+*.rar
+*.zip
+.DS_Store
+Thumbs.db

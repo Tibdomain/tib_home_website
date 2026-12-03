@@ -1684,7 +1684,11 @@ window.addEventListener('load', function () {
         Have an idea or a product requirement? Share a few details and our team will get in touch.
       </p>
 
-      <form id="tibeContactForm" action="./thank-you.html" method="GET" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px;">
+      <form id="tibeContactForm" action="./contact.php" method="POST" style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:20px;">
+        <div aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;">
+          <label for="contactWebsite">Website</label>
+          <input id="contactWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <div>
           <label for="contactName" style="display:block; margin-bottom:8px; font-size:14px; font-weight:600;">Full name *</label>
           <input id="contactName" name="name" type="text" required placeholder="Your name"
@@ -1721,6 +1725,7 @@ window.addEventListener('load', function () {
           </button>
           <span style="color:#777777; font-size:13px; line-height:1.5;">* Required fields</span>
         </div>
+        <p id="contactFormStatus" role="status" aria-live="polite" style="display:none; grid-column:1 / -1; margin:0; padding:12px 16px; border-radius:8px; background:#FEECEC; color:#9B1C1C; font-size:14px; line-height:1.5;"></p>
       </form>
       
     </div>
@@ -1748,23 +1753,6 @@ window.addEventListener('load', function () {
     #tibeContactForm > div { grid-column:1 / -1 !important; }
   }
 </style>
-<script>
-  document.getElementById('tibeContactForm').addEventListener('submit', function (event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-    const subject = encodeURIComponent('Website enquiry from ' + data.get('name'));
-    const body = encodeURIComponent(
-      'Name: ' + data.get('name') + '\\n' +
-      'Company: ' + data.get('company') + '\\n' +
-      'Email: ' + data.get('email') + '\\n' +
-      'Phone: ' + data.get('phone') + '\\n' +
-      'Product / service: ' + data.get('product') + '\\n\\n' +
-      'Message:\\n' + data.get('message')
-    );
-    window.location.href = 'mailto:anuj.singh@tibeipower.com?subject=' + subject + '&body=' + body;
-  });
-</script>
 
 <footer style="background: #0A0D0B; color: #B4B4B4">
 <div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px">
@@ -1787,6 +1775,60 @@ renderVals() {
 return {};
 }
 }
+</script>
+<script>
+  document.addEventListener('submit', async function (event) {
+    var form = event.target;
+    if (!form || form.id !== 'tibeContactForm') return;
+
+    event.preventDefault();
+
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var statusEl = form.querySelector('#contactFormStatus');
+    var originalHtml = submitBtn ? submitBtn.innerHTML : '';
+
+    if (statusEl) {
+      statusEl.style.display = 'none';
+      statusEl.textContent = '';
+    }
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.style.opacity = '0.7';
+      submitBtn.textContent = 'Sending...';
+    }
+
+    try {
+      var response = await fetch(form.getAttribute('action') || './contact.php', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      var rawText = await response.text();
+      var result = null;
+      try {
+        result = JSON.parse(rawText);
+      } catch (parseErr) {
+        result = null;
+      }
+
+      if (response.ok && result && result.ok) {
+        window.location.href = result.redirect || './thank-you.html';
+        return;
+      }
+
+      throw new Error((result && result.error) || 'Unable to send your enquiry right now. Please email anuj.singh@tibeipower.com.');
+    } catch (err) {
+      if (statusEl) {
+        statusEl.textContent = (err && err.message) ? err.message : 'Unable to send your enquiry right now. Please email anuj.singh@tibeipower.com.';
+        statusEl.style.display = 'block';
+      }
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.style.opacity = '1';
+        submitBtn.innerHTML = originalHtml;
+      }
+    }
+  });
 </script>
 </body>
 </html>

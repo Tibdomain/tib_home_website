@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 
 <head>
@@ -466,6 +466,49 @@
             grid-column: 1 / -1 !important;
           }
         }
+
+        .pc-title { font-family: 'Outfit', Arial, sans-serif; font-weight: 400; font-size: clamp(36px, 4.5vw, 46px); margin: 0 0 24px; }
+        .pc-group { font-family: 'Outfit', Arial, sans-serif; font-size: 26px; font-weight: 600; margin: 56px 0 6px; padding-top: 28px; border-top: 1px solid #B4B4B4; }
+        .pc-sub { color: var(--stone); margin: 0 0 8px; }
+        .pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; margin-top: 20px; }
+        .pc-card { background: var(--mist); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+        .pc-photo { height: 210px; background: #FFFFFF; border: 1px solid #E4E6E3; display: flex; align-items: center; justify-content: center; color: var(--stone); }
+        .pc-photo img { width: 100%; height: 100%; object-fit: contain; }
+        .pc-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+        .pc-body h4 { font-family: 'Outfit', Arial, sans-serif; font-size: 20px; margin: 0 0 4px; }
+        .pc-body p { color: var(--stone); font-size: 14px; margin: 0; }
+        .pc-body ul { padding-left: 18px; font-size: 14px; line-height: 1.7; margin: 12px 0 18px; }
+        .pc-qr { display: flex; align-items: center; gap: 14px; margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
+        .pc-qr img { width: 112px; height: 112px; background: #FFFFFF; border-radius: 8px; image-rendering: pixelated; }
+
+
+        #iot-software .grid-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: stretch !important; }
+        #iot-software .auto-slider { height: auto; min-height: 440px; }
+        #iot-software .pc-qr { margin-top: 0 !important; padding-top: 10px; gap: 10px; }
+        #iot-software .pc-qr img { width: 72px; height: 72px; }
+        #iot-software .grid-split > div:first-child > div { display: grid; grid-template-columns: minmax(0, 1fr) 80px; column-gap: 18px; align-content: center; align-items: center; }
+        #iot-software .grid-split > div:first-child > div > h3,
+        #iot-software .grid-split > div:first-child > div > p { grid-column: 1; }
+        #iot-software .grid-split .pc-qr { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; gap: 4px; padding-top: 0; text-align: center; }
+        @media (max-width: 1100px) {
+          #iot-software .grid-split { grid-template-columns: minmax(0, 1fr) !important; }
+          #iot-software .auto-slider { min-height: 0; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 1 / 1; }
+        }
+        @media (max-width: 640px) {
+          #iot-software .grid-split > div:first-child > div { display: block; }
+          #iot-software .grid-split .pc-qr { flex-direction: row; padding-top: 10px; text-align: left; }
+        }
+        #iot-software .grid-split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important; }
+        #iot-software .grid-split p { font-size: 14px !important; }
+        #iot-software .grid-split > div:first-child > div { padding-top: 14px !important; padding-bottom: 14px !important; }
+        #iot-software .auto-slider { background: #FFFFFF; }
+        #iot-software .slide[src*="IOT3"], #iot-software .slide[src*="ssl-tool"] { object-fit: contain; }
+        @media (max-width: 1100px) {
+          #iot-software .grid-split { grid-template-columns: minmax(0, 1fr) !important; }
+        }
+        #catalogue .pc-qr img { width: 72px; height: 72px; }
+        #catalogue .pc-photo { height: 160px; padding: 10px; box-sizing: border-box; }
+        #catalogue .pc-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
       </style>
     </helmet>
     <div style="font-family: 'Manrope', Arial, sans-serif; color: #101412; width: 100%">
@@ -479,7 +522,7 @@
           <nav class="site-nav" aria-label="Main"
             style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
             <a href="#key-numbers">About</a>
-            <a href="#what-we-make">Products</a>
+            <a href="#catalogue">Products</a>
             <a href="#clients-partners">Clients</a>
             <a href="#our-team">Our Team</a>
             <a href="#contact-form" class="nav-cta">Send an enquiry</a>
@@ -758,7 +801,7 @@
         </div>
       </section>
 
-      <section id="solar-lighting" style="background: #FFFFFF; color: #101412; border-bottom: 1px solid #E4E6E3">
+            <section id="solar-lighting" style="background: #FFFFFF; color: #101412; border-bottom: 1px solid #E4E6E3">
 
         <div class="wrap" style="padding-top: 72px; padding-bottom: 72px">
 
@@ -1211,6 +1254,7 @@
                     </svg>
                     Datasheet (PDF)
                   </a>
+<a class="pc-qr" style="margin-top:14px" href="./manuals/Smart_Home_Guide_V1_0.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-man-1.png" alt="QR code: Smart Home guide" loading="lazy"><span>Open PDF</span></a>
                 </div>
 
                 <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
@@ -1231,9 +1275,10 @@
                     </svg>
                     Datasheet (PDF)
                   </a>
+<a class="pc-qr" style="margin-top:14px" href="./manuals/RMS_User_Manual.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-man-0.png" alt="QR code: TIB-ei RMS user guide" loading="lazy"><span>Open PDF</span></a>
                 </div>
 
-                <div style="padding-top: 20px">
+                <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Transport management software
@@ -1251,6 +1296,18 @@
                     </svg>
                     Datasheet (PDF)
                   </a>
+<a class="pc-qr" style="margin-top:14px" href="./manuals/TMS_User_Manual.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-man-4.png" alt="QR code: TMS guide" loading="lazy"><span>Open PDF</span></a>
+                </div>
+
+                <div style="padding-top: 20px">
+                  <h3
+                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
+                    Solar Street Light tool
+                  </h3>
+                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
+                    A dedicated desktop configuration and flashing utility for TIBe Innovations Solar Street Light (SSL) controllers. Easily calibrate battery protections, dusk/dawn thresholds, multi-stage dimming, and PIR sensor behavior, save reusable .sslcfg profiles, and program boards individually or continuously on the production line with verified serial communication.
+                  </p>
+<a class="pc-qr" style="margin-top:14px" href="./manuals/SSL_Tool_Guide_V1_2.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-man-2.png" alt="QR code: SSL Tool guide" loading="lazy"><span>Open PDF</span></a>
                 </div>
 
               </div>
@@ -1261,6 +1318,7 @@
                 <img src="./assets/IOT1.jpeg" class="slide active" alt="IoT GSM hardware board">
                 <img src="./assets/IOT2.jpeg" class="slide" alt="Bluetooth home automation app">
                 <img src="./assets/IOT3.jpeg" class="slide" alt="Transport management software dashboard">
+                <img src="./assets/ssl-tool.jpg" class="slide" alt="Solar Street Light configuration tool">
               </div>
 
             </div>
@@ -1346,6 +1404,8 @@
                     </svg>
                     Datasheet (PDF)
                   </a>
+
+
                 </div>
 
               </div>
@@ -1364,7 +1424,40 @@
         </div>
       </section>
 
-      <section id="from-idea-to-product" style="background:#FFFFFF; color:#101412; border-bottom:1px solid #E4E6E3;">
+      <section id="catalogue" style="background:#FFFFFF;border-bottom:1px solid #E4E6E3"><div class="wrap" style="padding-top:72px;padding-bottom:72px">
+<h2 class="pc-title">Product catalogue 2026<span style="color:#14B557">.</span></h2>
+<a class="tibe-btn-dark" href="./TIBe_Product_Catalogue_2026.pdf" target="_blank" rel="noopener">Download catalogue (PDF)</a>
+<h3 class="pc-group">Solar charge controllers: MPPT</h3><p class="pc-sub">Street, garden, parking and campus lighting</p><div class="pc-grid">
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M30-12-3V.jpg" alt="TIB-SSL-M30-12-3V" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-M30-12-3V</h4><p>MPPT solar LED controller for single-cell lights</p><ul><li>30 W max panel</li><li>Single-cell Li-ion / LiFePO₄</li><li>12 W LED, 6–12 V</li><li>Automatic dusk to dawn</li></ul><a class="pc-qr" href="./datasheets/5.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-5.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M75-18.jpg" alt="TIB-SSL-M75-18" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-M75-18</h4><p>MPPT charger with buck LED driver</p><ul><li>75 W panel, &gt;98% tracking</li><li>9–15 V lead-acid, Li-ion, LiFePO₄</li><li>18 W LED, 6–9 V</li><li>Config tool over UART</li></ul><a class="pc-qr" href="./datasheets/4.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-4.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M100-40.jpg" alt="TIB-SSL-M100-40" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-M100-40</h4><p>MPPT charger with boost LED driver</p><ul><li>100 W panel, &gt;98% tracking</li><li>9–15 V battery</li><li>40 W LED, 18–20 V</li><li>GSM / Bluetooth remote, on/off switch</li></ul><a class="pc-qr" href="./datasheets/2.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-2.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M150-90.jpg" alt="TIB-SSL-M150-90" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-M150-90</h4><p>MPPT charger with boost LED driver</p><ul><li>150 W panel, &gt;98% tracking</li><li>9–15 V battery</li><li>90 W LED, 18–36 V</li><li>GSM / Bluetooth remote</li></ul><a class="pc-qr" href="./datasheets/1.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-1.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M250-120.jpg" alt="TIB-SSL-M250-120" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-M250-120</h4><p>MPPT charger with boost LED driver, 12 V</p><ul><li>250 W panel, 26 V max VOC</li><li>9–15 V battery</li><li>120 W LED, 18–42 V</li><li>U-type heatsink, 121 × 84 × 41 mm</li></ul><a class="pc-qr" href="./datasheets/10.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-10.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M330-180-24V.jpg" alt="TIB-SSL-M330-180-24V" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-M330-180-24V</h4><p>MPPT charger with boost LED driver, 24 V</p><ul><li>330 W panel, 50 V max VOC</li><li>18–29 V battery</li><li>180 W LED, 36–48 V</li><li>U-type heatsink, 121 × 84 × 41 mm</li></ul><a class="pc-qr" href="./datasheets/11.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-11.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+</div>
+<h3 class="pc-group">Solar charge controllers: PWM</h3><p class="pc-sub">Home, signboard, bus-stop and village solar lighting</p><div class="pc-grid">
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-P5-24.jpg" alt="TIB-SSL-P5-24" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-P5-24</h4><p>PWM charger with buck LED driver</p><ul><li>5 A charging, 0.1 V max drop</li><li>9–15 V battery</li><li>24 W LED, 6–9 V</li><li>68 × 26 mm</li></ul><a class="pc-qr" href="./datasheets/6.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-6.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-P5-30.jpg" alt="TIB-SSL-P5-30" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-P5-30</h4><p>PWM charger with boost LED driver</p><ul><li>5 A charging, 0.1 V max drop</li><li>9–15 V battery</li><li>30 W LED, 15–27 V</li><li>65 × 33 mm</li></ul><a class="pc-qr" href="./datasheets/8.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-8.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-SSL-P15-80.jpg" alt="TIB-SSL-P15-80" loading="lazy"></div><div class="pc-body"><h4>TIB-SSL-P15-80</h4><p>PWM charger with boost LED driver</p><ul><li>15 A charging, 0.1 V max drop</li><li>9–15 V battery</li><li>80 W LED, 15–50 V</li><li>93 × 54 mm</li></ul><a class="pc-qr" href="./datasheets/7.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-7.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+</div>
+<h3 class="pc-group">Backup and hybrid lights</h3><p class="pc-sub">Grid lighting with battery backup</p><div class="pc-grid">
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-BUL-1S-15.jpg" alt="TIB-BUL-1S-15" loading="lazy"></div><div class="pc-body"><h4>TIB-BUL-1S-15</h4><p>Dusk/dawn LED controller with battery backup</p><ul><li>80–290 V AC input, switches your AC driver</li><li>Single 3.2 V LiFePO₄ cell</li><li>15 W backup LED, 6–12 V</li><li>2–5 s mains-to-backup transfer</li></ul><a class="pc-qr" href="./datasheets/3.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-3.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-BUL-C5-60.jpg" alt="TIB-BUL-C5-60" loading="lazy"></div><div class="pc-body"><h4>TIB-BUL-C5-60</h4><p>Hybrid light controller for external AC driver</p><ul><li>External AC driver up to 200 W</li><li>10–60 W backup, configurable</li><li>5 A charging, 90–280 V AC, 4 kV surge</li><li>PF &gt; 0.95, THD &lt; 10%</li></ul><a class="pc-qr" href="./datasheets/13.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-13.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-BUL-C5-60-I.jpg" alt="TIB-BUL-C5-60-I" loading="lazy"></div><div class="pc-body"><h4>TIB-BUL-C5-60-I</h4><p>Hybrid light controller with built-in AC driver</p><ul><li>Built-in 60 W light on grid</li><li>10–60 W backup, configurable</li><li>5 A charging, 90–280 V AC, 4 kV surge</li><li>Grid under/over-voltage protection</li></ul><a class="pc-qr" href="./datasheets/14.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-14.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+</div>
+<h3 class="pc-group">Smart control and connectivity</h3><p class="pc-sub">Smart city lighting and remote monitoring</p><div class="pc-grid">
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-CTL-AST-R.jpg" alt="TIB-CTL-AST-R" loading="lazy"></div><div class="pc-body"><h4>TIB-CTL-AST-R</h4><p>Astronomical clock light controller</p><ul><li>90–280 V AC, 2.5 kV surge</li><li>Sunrise/sunset from site location</li><li>RTC with 10-year battery backup</li><li>Relay output to AC LED driver</li></ul><a class="pc-qr" href="./datasheets/12.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-12.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-COM-GSM-2G.jpg" alt="TIB-COM-GSM-2G" loading="lazy"></div><div class="pc-body"><h4>TIB-COM-GSM-2G</h4><p>GSM RMS card, 2G</p><ul><li>2G GSM/GPRS cloud link</li><li>Generic UART, 12 V and 5 V inputs</li><li>Works with SSL, BUL and SLD</li><li>Live data on TIB-ei RMS</li></ul><a class="pc-qr" href="./datasheets/15.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-15.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-COM-GSM-4G.jpg" alt="TIB-COM-GSM-4G" loading="lazy"></div><div class="pc-body"><h4>TIB-COM-GSM-4G</h4><p>GSM RMS card, 4G</p><ul><li>4G LTE cloud link</li><li>Generic UART, 12 V and 5 V inputs</li><li>Works with SSL, BUL and SLD</li><li>Live data on TIB-ei RMS</li></ul><a class="pc-qr" href="./datasheets/16.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-16.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+</div>
+<h3 class="pc-group">All-in-one solar street lights</h3><p class="pc-sub">Panel, battery, LEDs and controller in one housing. 2-year warranty</p><div class="pc-grid">
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-AIO-10-6.jpg" alt="TIB-AIO-10-6" loading="lazy"></div><div class="pc-body"><h4>TIB-AIO-10-6</h4><p>2-window all-in-one solar street light</p><ul><li>10 W mono panel</li><li>6 Ah LiFePO₄ battery</li><li>192 high-efficiency LEDs</li><li>Auto dusk to dawn; motion and IR remote optional</li></ul><a class="pc-qr" href="./datasheets/9.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-9.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-AIO-15-12.jpg" alt="TIB-AIO-15-12" loading="lazy"></div><div class="pc-body"><h4>TIB-AIO-15-12</h4><p>3-window all-in-one solar street light</p><ul><li>15 W mono panel</li><li>12 Ah LiFePO₄ battery</li><li>288 high-efficiency LEDs</li><li>Auto dusk to dawn; motion and IR remote optional</li></ul><a class="pc-qr" href="./datasheets/9.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-9.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card"><div class="pc-photo"><img src="./assets/products/TIB-AIO-20-18.jpg" alt="TIB-AIO-20-18" loading="lazy"></div><div class="pc-body"><h4>TIB-AIO-20-18</h4><p>4-window all-in-one solar street light</p><ul><li>20 W mono panel</li><li>18 Ah LiFePO₄ battery</li><li>384 high-efficiency LEDs</li><li>Auto dusk to dawn; motion and IR remote optional</li></ul><a class="pc-qr" href="./datasheets/9.pdf" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-9.png" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+</div>
+</div></section>
+
+            <section id="from-idea-to-product" style="background:#FFFFFF; color:#101412; border-bottom:1px solid #E4E6E3;">
         <div class="wrap" style="padding-top:72px; padding-bottom:72px;">
 
           <!-- Heading -->

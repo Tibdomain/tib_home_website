@@ -106,7 +106,7 @@
         }
 
         .nav-products { padding: 28px 0; margin: -28px 0; }
-        .mega { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: min(1240px, calc(100% - 24px)); box-sizing: border-box; max-height: calc(100vh - 90px); overflow-y: auto; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; padding: 12px; background: #FFFFFF; border: 1px solid #E4E6E3; border-radius: 12px; box-shadow: 0 16px 32px rgba(16, 20, 18, 0.10); }
+        .mega { display: none; position: absolute; top: calc(100% - 10px); left: 50%; transform: translateX(-50%); width: min(1240px, calc(100% - 24px)); box-sizing: border-box; max-height: calc(100vh - 90px); overflow-y: auto; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; padding: 12px; background: #FFFFFF; border: 1px solid #E4E6E3; border-radius: 12px; box-shadow: 0 16px 32px rgba(16, 20, 18, 0.10); z-index: 2; }
         .site-nav .mega a { display: block; font-size: 14px; line-height: 1.4; padding: 6px 10px; border-radius: 8px; }
         .site-nav .mega a:hover { background: #F3F4F2; }
         .mega-cat { border-left: 1px solid #E4E6E3; padding-left: 8px; }
@@ -116,10 +116,13 @@
         #catalogue h3.pc-group { scroll-margin-top: 90px; }
 
         @media (min-width: 900px) {
-          .nav-products:hover .mega, .nav-products:focus-within .mega { display: grid; }
+          .nav-products > a { display: inline-block; padding: 12px 6px; margin: -12px -6px; }
+          .nav-products::after { content: ''; display: none; position: absolute; left: 50%; transform: translateX(-50%); width: min(1240px, calc(100% - 24px)); top: 50px; height: 28px; z-index: 1; }
+          .nav-products:hover::after, .nav-products:focus-within::after, .nav-products.menu-open::after { display: block; }
+          .nav-products:hover .mega, .nav-products:focus-within .mega, .nav-products.menu-open .mega { display: grid; }
         }
         /* Keep the menu closed after a topic click, even if the pointer remains over Products. */
-        .nav-products.menu-closed .mega { display: none !important; }
+        .nav-products.menu-closed .mega, .nav-products.menu-closed::after { display: none !important; }
 
         /* Mobile / tablet navigation (below 900px): hamburger + slide-down panel */
         .nav-toggle { display: none; }
@@ -2461,15 +2464,41 @@ return {};
       // Delegated on document: the header is re-rendered by the page runtime,
       // so listeners bound to the nav element itself would be lost.
       function navMenu() { return document.querySelector('.nav-products'); }
+      var menuCloseTimer = null;
 
-      // Reopen only when the pointer enters Products after having left it.
+      // Reopen only when the pointer enters Products after having left it,
+      // and keep a short grace period so diagonal moves into the dropdown don't close it.
       document.addEventListener('mouseover', function (e) {
+        var menu = e.target.closest && e.target.closest('.nav-products');
+        if (!menu) {
+          if (!isMobileNav() && e.target.closest && e.target.closest('.site-nav > a')) {
+            clearTimeout(menuCloseTimer);
+            var openMenu = navMenu();
+            if (openMenu) openMenu.classList.remove('menu-open');
+          }
+          return;
+        }
+        clearTimeout(menuCloseTimer);
+        if (!e.relatedTarget || !menu.contains(e.relatedTarget)) {
+          menu.classList.remove('menu-closed');
+          var mega = menu.querySelector('.mega');
+          if (mega) mega.style.display = '';
+        }
+        if (!isMobileNav() && !menu.classList.contains('menu-closed')) {
+          menu.classList.add('menu-open');
+        }
+      });
+
+      document.addEventListener('mouseout', function (e) {
+        if (isMobileNav()) return;
         var menu = e.target.closest && e.target.closest('.nav-products');
         if (!menu) return;
         if (e.relatedTarget && menu.contains(e.relatedTarget)) return;
-        menu.classList.remove('menu-closed');
-        var mega = menu.querySelector('.mega');
-        if (mega) mega.style.display = '';
+        clearTimeout(menuCloseTimer);
+        menuCloseTimer = setTimeout(function () {
+          var m = navMenu();
+          if (m) m.classList.remove('menu-open');
+        }, 200);
       });
 
       document.addEventListener('click', function (e) {
@@ -2478,11 +2507,13 @@ return {};
         e.preventDefault();
         e.stopPropagation();
 
+        clearTimeout(menuCloseTimer);
         var menu = link.closest('.nav-products'), mega = menu.querySelector('.mega');
         var targetHash = link.getAttribute('href');
         var target = document.getElementById(decodeURIComponent(targetHash.slice(1)));
 
         // Close immediately and stay closed while the pointer is still over Products.
+        menu.classList.remove('menu-open');
         menu.classList.add('menu-closed');
         if (mega) mega.style.display = 'none';
         if (document.activeElement && document.activeElement.blur) document.activeElement.blur();

@@ -578,30 +578,26 @@
         }
 
 
-        #iot-software .grid-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; align-items: stretch !important; }
-        #iot-software .auto-slider { height: auto; min-height: 440px; }
-        #iot-software .pc-qr { margin-top: 0 !important; padding-top: 10px; gap: 10px; }
-        #iot-software .pc-qr img { width: 72px; height: 72px; }
-        #iot-software .grid-split > div:first-child > div { display: grid; grid-template-columns: minmax(0, 1fr) 80px; column-gap: 18px; align-content: center; align-items: center; }
-        #iot-software .grid-split > div:first-child > div > h3,
-        #iot-software .grid-split > div:first-child > div > p { grid-column: 1; }
-        #iot-software .grid-split .pc-qr { grid-column: 2; grid-row: 1 / span 2; flex-direction: column; gap: 4px; padding-top: 0; text-align: center; }
-        @media (max-width: 1100px) {
-          #iot-software .grid-split { grid-template-columns: minmax(0, 1fr) !important; }
-          #iot-software .auto-slider { min-height: 0; width: 100%; max-width: 560px; margin: 0 auto; aspect-ratio: 1 / 1; }
+        #solar-lighting .auto-slider, #iot-software .auto-slider { background: #FFFFFF; }
+        #solar-lighting .slide[src*="ssl-tool"], #iot-software .slide[src*="IOT3"] { object-fit: contain; }
+        #solar-lighting .pc-qr { margin-top: 14px; }
+        #solar-lighting .pc-qr img { width: 72px; height: 72px; }
+        /* Solar section: image with the SSL tool below it, ending level with the text */
+        .ssl-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 10px; }
+        .ssl-head h3 { margin: 0 !important; }
+        #solar-lighting .ssl-head .pc-qr { margin: 0; padding: 0; gap: 10px; }
+        #solar-lighting .ssl-head .pc-qr { flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+        .solar-media { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+        #solar-lighting .slide[src*="solar1"] { object-fit: contain; }
+        @media (min-width: 981px) {
+          .solar-media .auto-slider { flex: 1 1 0; height: auto; min-height: 280px; }
         }
-        @media (max-width: 640px) {
-          #iot-software .grid-split > div:first-child > div { display: block; }
-          #iot-software .grid-split .pc-qr { flex-direction: row; padding-top: 10px; text-align: left; }
-        }
-        #iot-software .grid-split { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) !important; }
-        #iot-software .grid-split p { font-size: 14px !important; }
-        #iot-software .grid-split > div:first-child > div { padding-top: 14px !important; padding-bottom: 14px !important; }
-        #iot-software .auto-slider { background: #FFFFFF; }
-        #iot-software .slide[src*="IOT3"], #iot-software .slide[src*="ssl-tool"] { object-fit: contain; }
-        @media (max-width: 1100px) {
-          #iot-software .grid-split { grid-template-columns: minmax(0, 1fr) !important; }
-        }
+        .iot-teaser-list { list-style: none; margin: 0 0 28px; padding: 0; border-top: 1px solid #B4B4B4; }
+        .iot-teaser-list li { padding: 16px 0; border-bottom: 1px solid #B4B4B4; }
+        .iot-teaser-list strong { display: block; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600; margin-bottom: 4px; }
+        .iot-teaser-list span { color: #5C625F; font-size: 16px; line-height: 1.5; }
+        .btn-dark { display: inline-block; background: var(--graphite); color: #FFFFFF; padding: 13px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; }
+        .btn-dark:hover { background: var(--forest); color: #FFFFFF; transform: translateY(-1px); }
         #catalogue .wrap > h3.pc-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
         #catalogue .pc-qr img { width: 72px; height: 72px; }
         #catalogue .pc-photo { height: 160px; padding: 10px; box-sizing: border-box; }
@@ -685,7 +681,7 @@
                   <a href="#solar-lighting">Solar and outdoor lighting</a>
                   <a href="#power-backup-ev">Power backup and EV charging</a>
                   <a href="#medical-wellness">Medical and wellness</a>
-                  <a href="#iot-software">IoT and software</a>
+                  <a href="iot-software.html">IoT and software</a>
                   <a href="#test-production">Test and production</a>
                 </div>
                 <div class="mega-cat">
@@ -943,7 +939,7 @@
                 </h3>
 
                 <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.6">
-                  Telecom and medical backup, EV chargers and computer UPS
+                  EV chargers, router UPS driver cards and computer UPS
                 </p>
 
               </a>
@@ -975,7 +971,7 @@
 
               <!-- Card 04 -->
 
-              <a href="#iot-software" class="tibe-card tibe-card-link"
+              <a href="iot-software.html" class="tibe-card tibe-card-link"
                 style="padding: 28px 22px; min-height: 290px; box-sizing: border-box">
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 34px">
@@ -1017,7 +1013,7 @@
           <div style="border-top: 1px solid #B4B4B4; padding-top: 40px">
 
             <div class="grid-split"
-              style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 38px; align-items: center">
+              style="display: grid; grid-template-columns: 1fr 1.2fr; gap: 38px; align-items: stretch">
 
               <!-- Product descriptions -->
 
@@ -1056,7 +1052,7 @@
 
                 </div>
 
-                <div style="padding-top: 20px">
+                <div style="padding-top: 20px; padding-bottom: 0">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Smart street light drivers
@@ -1071,10 +1067,26 @@
 
               <!-- Solar Product Image Slider -->
 
+              <div class="solar-media">
               <div class="auto-slider">
-                <img src="./assets/solar1.jpeg?v=20261214-2" class="slide active" alt="Solar Product 1">
+                <img src="./assets/solar1-trim.jpg" class="slide active" alt="Solar Product 1">
                 <img src="./assets/solar2.jpeg?v=20261214-2" class="slide" alt="Solar Product 2">
                 <img src="./assets/solar3.jpeg?v=20261214-2" class="slide" alt="Solar Product 3">
+                <img src="./assets/ssl-tool.jpg?v=20261214-2" class="slide" alt="Solar Street Light configuration tool">
+              </div>
+
+                <div>
+                  <div class="ssl-head">
+<h3
+                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
+                    Solar Street Light tool
+                  </h3>
+<a class="pc-qr" href="./manuals/SSL_Tool_Guide_V1_2.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-man-2.png?v=20261214-2" alt="QR code: SSL Tool guide" loading="lazy"><span>Open PDF</span></a>
+</div>
+                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
+                    A dedicated desktop configuration and flashing utility for TIBe Innovations Solar Street Light (SSL) controllers. Easily calibrate battery protections, dusk/dawn thresholds, multi-stage dimming, and PIR sensor behavior, save reusable .sslcfg profiles, and program boards individually or continuously on the production line with verified serial communication.
+                  </p>
+                </div>
               </div>
 
             </div>
@@ -1211,18 +1223,9 @@
 
               <div>
 
-                <div style="padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
-                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
-                    Telecom and medical backup
-                  </h3>
-                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
-                    Telecom and Medical Backup systems provide reliable power during outages. They ensure uninterrupted operation of essential telecom equipment and medical devices.
-                  </p>
+                
 
-                </div>
-
-                <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
+                <div style="padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     2-wheeler EV chargers
@@ -1359,63 +1362,24 @@
             <div class="grid-split"
               style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 42px; align-items: center">
 
-              <!-- Product descriptions -->
-
               <div>
+                <p style="margin: 0 0 22px; color: #5C625F; font-size: 18px; line-height: 1.6">
+                  Home automation, remote monitoring and transport software, built by the same team that designs our hardware.
+                </p>
 
-                <div style="padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
-                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
-                    Bluetooth home automation
-                  </h3>
-                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
-                    Bluetooth Home Automation enables users to control home appliances such as lights and fans through a smartphone. It uses Bluetooth connectivity for wireless operation. The system offers convenient remote control, easy installation, and improved home automation.
-                  </p>
-<a class="pc-qr" style="margin-top:14px" href="./manuals/Smart_Home_Guide_V1_0.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-man-1.png?v=20261214-2" alt="QR code: Smart Home guide" loading="lazy"><span>Open PDF</span></a>
-                </div>
+                <ul class="iot-teaser-list">
+                  <li><strong>Bluetooth home automation</strong><span>Control lights and fans from a smartphone</span></li>
+                  <li><strong>GSM remote monitoring and logging</strong><span>Track, log and control devices from one screen</span></li>
+                  <li><strong>Transport management software</strong><span>Trips, billing and fleet in one system</span></li>
+                </ul>
 
-                <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
-                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
-                    GSM remote monitoring and logging
-                  </h3>
-                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
-                   GSM Remote Monitoring and Logging enables remote monitoring of devices through GSM connectivity. It collects and records real-time operational data. It helps track system performance, identify faults, and manage equipment efficiently from a remote location.
-                  </p>
-<a class="pc-qr" style="margin-top:14px" href="./manuals/RMS_User_Manual.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-man-0.png?v=20261214-2" alt="QR code: TIB-ei RMS user guide" loading="lazy"><span>Open PDF</span></a>
-                </div>
-
-                <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
-                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
-                    Transport management software
-                  </h3>
-                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
-                    Transport Management Software helps manage and track transportation operations efficiently. It provides vehicle monitoring, trip management, and real-time updates. It improves operational efficiency, simplifies logistics, and supports better fleet management.
-                  </p>
-<a class="pc-qr" style="margin-top:14px" href="./manuals/TMS_User_Manual.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-man-4.png?v=20261214-2" alt="QR code: TMS guide" loading="lazy"><span>Open PDF</span></a>
-                </div>
-
-                <div style="padding-top: 20px">
-                  <h3
-                    style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
-                    Solar Street Light tool
-                  </h3>
-                  <p style="margin: 0; color: #5C625F; font-size: 16px; line-height: 1.55">
-                    A dedicated desktop configuration and flashing utility for TIBe Innovations Solar Street Light (SSL) controllers. Easily calibrate battery protections, dusk/dawn thresholds, multi-stage dimming, and PIR sensor behavior, save reusable .sslcfg profiles, and program boards individually or continuously on the production line with verified serial communication.
-                  </p>
-<a class="pc-qr" style="margin-top:14px" href="./manuals/SSL_Tool_Guide_V1_2.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-man-2.png?v=20261214-2" alt="QR code: SSL Tool guide" loading="lazy"><span>Open PDF</span></a>
-                </div>
-
+                <a class="btn-dark" href="iot-software.html">View IoT and software details <span aria-hidden="true">&rarr;</span></a>
               </div>
-
-              <!-- IoT and Software Image Slider -->
 
               <div class="auto-slider">
                 <img src="./assets/IOT1.jpeg?v=20261214-2" class="slide active" alt="IoT GSM hardware board">
                 <img src="./assets/IOT2.jpeg?v=20261214-2" class="slide" alt="Bluetooth home automation app">
                 <img src="./assets/IOT3.jpeg?v=20261214-2" class="slide" alt="Transport management software dashboard">
-                <img src="./assets/ssl-tool.jpg?v=20261214-2" class="slide" alt="Solar Street Light configuration tool">
               </div>
 
             </div>

@@ -2,7 +2,7 @@
    Number ke aage (number se pehle) ek chhota WhatsApp icon apne aap lag jayega (click karne par WhatsApp chat khulegi).
    Khaali rahega to number aur icon dono chhupe rahenge. */
 (function () {
-  var PHONE = '';
+  var PHONE = '+91 9355410704';
 
   var digits = PHONE.replace(/\D/g, '');
   if (!digits) return;

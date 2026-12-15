@@ -1,23 +1,15 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>tibe innovations Power &amp; Energy Systems</title>
-  <script src="./vendor/react.js"></script>
-  <script src="./vendor/react-dom.js"></script>
-  <script src="./support.js"></script>
-</head>
-
-<body>
-  <x-dc>
-    <helmet>
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-      <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
-      <style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap"></noscript>
+  <style>
         :root {
           --graphite: #101412;
           --spark: #14B557;
@@ -713,12 +705,10 @@
         .pd-top li { line-height: 1.9; }
         .pd-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
         .pd-act a.pd-main { background: #101412; color: #FFFFFF; }
-
         .pd-qr-link { display: inline-block; margin-top: 18px; text-decoration: none; }
         .pd-qr { display: block; width: 180px; height: 180px; max-width: 100%; background: #FFFFFF; border: 1px solid #E4E6E3; border-radius: 8px; padding: 6px; box-sizing: border-box; image-rendering: auto; }
         .pd-qr-link small { display: block; margin-top: 6px; color: #5C625F; font-size: 13px; }
         .pd-page { display: block; width: 100%; height: auto; border: 1px solid #E4E6E3; margin-top: 16px; }
-
 
         /* Contact icons: same look as the WhatsApp icon */
         .tibe-ci { display: inline-flex; vertical-align: middle; margin-right: 8px; line-height: 0; flex: 0 0 auto; }
@@ -739,7 +729,12 @@
           #top h1 { font-size: clamp(30px, 6vw, 44px) !important; margin-bottom: 14px !important; }
         }
       </style>
-    </helmet>
+</head>
+
+<body>
+<div class="sc-host" data-sc-name="index">
+
+    
     <div style="font-family: 'Manrope', Arial, sans-serif; color: #101412; width: 100%">
 
       <header class="site-header">
@@ -2265,15 +2260,9 @@
       </footer>
 
     </div>
-  </x-dc>
-  <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5600}}'>
-class Component extends DCLogic {
-renderVals() {
-return {};
-}
-}
-</script>
-  <script>
+  
+</div>
+<script>
     (function () {
       function initCarousel(selector, slideSelector, intervalMs) {
         document.querySelectorAll(selector).forEach(function (container) {
@@ -2496,12 +2485,12 @@ return {};
         }
         var c = list[current], ds = c.getAttribute('data-ds'), pages = +c.getAttribute('data-pages') || 0;
         var qr = c.querySelector('.pc-qr img'), shots = '';
-        for (var p = 1; p <= pages; p++) shots += '<img class="pd-page" loading="lazy" src="./assets/datasheet-pages/' + ds + '-' + p + '.jpg?v=20261215-1" alt="' + name + ' datasheet, page ' + p + '">';
+        for (var p = 1; p <= pages; p++) shots += '<img class="pd-page" loading="lazy" src="./assets/datasheet-pages/' + ds + '-' + p + '.jpg?v=20261214-2" alt="' + name + ' datasheet, page ' + p + '">';
         box.setAttribute('aria-label', name);
         box.innerHTML = '<div class="pd-in"><div class="pd-bar"><button data-go="back">Back</button><span><button data-go="-1">Previous</button> <button data-go="1">Next</button></span></div>' +
           '<div class="pd-top"><img src="' + c.querySelector('.pc-photo img').getAttribute('src') + '" alt="' + name + '"><div><h2>' + name + '</h2><p>' + c.querySelector('p').innerHTML + '</p><ul>' + c.querySelector('ul').innerHTML + '</ul>' +
-          '<div class="pd-act"><a class="pd-main" href="#contact-form" data-go="ask">Send an enquiry</a>' + (ds ? '<a href="./datasheets/' + ds + '.pdf?v=20261215-1" target="_blank" rel="noopener">Download datasheet (PDF)</a>' : '') + '</div>' +
-          (qr ? '<a class="pd-qr-link" href="./datasheets/' + ds + '.pdf?v=20261215-1" target="_blank" rel="noopener"><img class="pd-qr" src="' + qr.getAttribute('src') + '" alt="QR code: datasheet"><small>Scan or tap to open datasheet</small></a>' : '') + '</div></div>' +
+          '<div class="pd-act"><a class="pd-main" href="#contact-form" data-go="ask">Send an enquiry</a>' + (ds ? '<a href="./datasheets/' + ds + '.pdf?v=20261214-2" target="_blank" rel="noopener">Download datasheet (PDF)</a>' : '') + '</div>' +
+          (qr ? '<a class="pd-qr-link" href="./datasheets/' + ds + '.pdf?v=20261214-2" target="_blank" rel="noopener"><img class="pd-qr" src="' + qr.getAttribute('src') + '" alt="QR code: datasheet"><small>Scan or tap to open datasheet</small></a>' : '') + '</div></div>' +
           (pages ? '<h3>Full datasheet</h3>' + shots : '') + '</div>';
         box.hidden = false; box.scrollTop = 0; document.body.style.overflow = 'hidden';
         box.querySelector('button').focus();
@@ -2677,7 +2666,7 @@ return {};
         var btn = e.target.closest && e.target.closest('#catalogue .pc-dl');
         if (!btn) return;
         e.preventDefault(); e.stopPropagation();
-        var url = './datasheets/' + btn.getAttribute('data-ds') + '.pdf?v=20261215-1';
+        var url = './datasheets/' + btn.getAttribute('data-ds') + '.pdf?v=20261214-2';
         var card = btn.closest('.pc-card'), h = card && card.querySelector('h4');
         var file = (h ? h.textContent.trim() : 'datasheet') + '-datasheet.pdf';
         var a = document.createElement('a');

@@ -8,4 +8,20 @@
     e.stopPropagation();
     a.parentNode.classList.toggle('open');
   }, true);
+
+  // Zero-waste prefetch on pointerdown for internal page links.
+  var prefetched = {};
+  document.addEventListener('pointerdown', function (e) {
+    if (navigator.connection && navigator.connection.saveData) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').split('#')[0];
+    if (!href || prefetched[href] || !/^(?:iot-[a-z-]+\.html|index\.html)(?:\?.*)?$/i.test(href)) return;
+    prefetched[href] = true;
+    var l = document.createElement('link');
+    l.rel = 'prefetch';
+    l.as = 'document';
+    l.href = href;
+    document.head.appendChild(l);
+  }, { passive: true, capture: true });
 })();

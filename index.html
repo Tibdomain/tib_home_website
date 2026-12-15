@@ -712,7 +712,8 @@
         .pd-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
         .pd-act a.pd-main { background: #101412; color: #FFFFFF; }
         .pd-qr { width: 100px; height: 100px; margin-top: 18px; image-rendering: pixelated; }
-        .pd-page { display: block; width: 100%; height: auto; border: 1px solid #E4E6E3; margin-top: 16px; }
+        .pd-page { display: block; width: 100%; height: auto; aspect-ratio: 1821 / 2576; border: 1px solid #E4E6E3; margin-top: 16px; background: #F3F4F2; }
+        #catalogue { content-visibility: auto; contain-intrinsic-size: auto 1200px; }
 
         /* Contact icons: same look as the WhatsApp icon */
         .tibe-ci { display: inline-flex; vertical-align: middle; margin-right: 8px; line-height: 0; flex: 0 0 auto; }
@@ -841,7 +842,7 @@
       <section id="top"
         style="background: #101412; color: #FFFFFF; position: relative; overflow: hidden; min-height: 600px; display: flex; align-items: center">
 
-        <img src="./assets/tib_team.jpeg?v=20261214-2" alt="" aria-hidden="true" class="hero-bg-photo">
+        <img src="./assets/tib_team.jpeg?v=20261214-2" alt="" aria-hidden="true" class="hero-bg-photo" fetchpriority="high" decoding="async">
         <div aria-hidden="true" class="hero-dark-veil"></div>
 
         <div aria-hidden="true" class="hero-green-circle"></div>
@@ -849,7 +850,7 @@
         <div class="wrap"
           style="position: relative; z-index: 3; width: 100%; padding-top: 210px; padding-bottom: 104px">
 
-          <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations"
+          <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations" fetchpriority="high" decoding="async"
             style="display: block; width: min(480px, 85%); height: auto; object-fit: contain; margin-bottom: 44px">
 
           <h1
@@ -943,14 +944,14 @@
 
         <div aria-hidden="true" class="who-bg-carousel">
           <div class="who-bg-track">
-            <div class="who-bg-tile"><img src="./assets/IOT1.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/power2.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/solar2.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/test1.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/IOT1.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/power2.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/solar2.jpeg?v=20261214-2" alt=""></div>
-            <div class="who-bg-tile"><img src="./assets/test1.jpeg?v=20261214-2" alt=""></div>
+            <div class="who-bg-tile"><img src="./assets/IOT1.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/power2.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/solar2.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/test1.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/IOT1.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/power2.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/solar2.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
+            <div class="who-bg-tile"><img src="./assets/test1.jpeg?v=20261214-2" alt="" loading="lazy" decoding="async"></div>
           </div>
         </div>
         <div aria-hidden="true" class="who-dark-veil"></div>
@@ -1175,10 +1176,10 @@
 
               <div class="solar-media">
               <div class="auto-slider">
-                <img src="./assets/solar1-trim.jpg" class="slide active" alt="Solar Product 1">
-                <img src="./assets/solar2.jpeg?v=20261214-2" class="slide" alt="Solar Product 2">
-                <img src="./assets/solar3.jpeg?v=20261214-2" class="slide" alt="Solar Product 3">
-                <img src="./assets/ssl-tool.jpg?v=20261214-2" class="slide" alt="Solar Street Light configuration tool">
+                <img src="./assets/solar1-trim.jpg" class="slide active" alt="Solar Product 1" loading="lazy" decoding="async">
+                <img src="./assets/solar2.jpeg?v=20261214-2" class="slide" alt="Solar Product 2" loading="lazy" decoding="async">
+                <img src="./assets/solar3.jpeg?v=20261214-2" class="slide" alt="Solar Product 3" loading="lazy" decoding="async">
+                <img src="./assets/ssl-tool.jpg?v=20261214-2" class="slide" alt="Solar Street Light configuration tool" loading="lazy" decoding="async">
               </div>
 
                 <div>
@@ -1258,7 +1259,7 @@
               <div
                 style="width:100%; display:flex; align-items:center; justify-content:center; background:#FFFFFF; border-radius:14px; padding:20px; box-sizing:border-box; border:1px solid #E4E6E3;">
                 <img src="./assets/1bf4c357bd71244610e789562e6e7dc7.png?v=20261214-2"
-                  alt="Solar-cum-grid inverter street light diagram"
+                  alt="Solar-cum-grid inverter street light diagram" loading="lazy" decoding="async"
                   style="width:100%; height:300px; object-fit:contain; display:block;">
               </div>
 
@@ -1370,9 +1371,9 @@
               <!-- Power Backup Image Slider -->
 
               <div class="auto-slider">
-                <img src="./assets/Power3.jpeg?v=20261214-2" class="slide active" alt="Power Backup 1">
-                <img src="./assets/Power3.jpeg?v=20261214-2" class="slide" alt="Power Backup 2">
-                <img src="./assets/Power3.jpeg?v=20261214-2" class="slide" alt="Power Backup 3">
+                <img src="./assets/Power3.jpeg?v=20261214-2" class="slide active" alt="Power Backup 1" loading="lazy" decoding="async">
+                <img src="./assets/Power3.jpeg?v=20261214-2" class="slide" alt="Power Backup 2" loading="lazy" decoding="async">
+                <img src="./assets/Power3.jpeg?v=20261214-2" class="slide" alt="Power Backup 3" loading="lazy" decoding="async">
               </div>
 
             </div>
@@ -1437,9 +1438,9 @@
               <!-- Medical Product Photo -->
 
               <div class="auto-slider">
-                <img src="./assets/medical1.jpeg?v=20261214-2" class="slide active" alt="Medical Product 1">
-                <img src="./assets/power1.jpeg?v=20261214-2" class="slide" alt="Medical Product 2">
-                <img src="./assets/power2.jpeg?v=20261214-2" class="slide" alt="Medical Product 3">
+                <img src="./assets/medical1.jpeg?v=20261214-2" class="slide active" alt="Medical Product 1" loading="lazy" decoding="async">
+                <img src="./assets/power1.jpeg?v=20261214-2" class="slide" alt="Medical Product 2" loading="lazy" decoding="async">
+                <img src="./assets/power2.jpeg?v=20261214-2" class="slide" alt="Medical Product 3" loading="lazy" decoding="async">
               </div>
 
             </div>
@@ -1482,9 +1483,9 @@
               </div>
 
               <div class="auto-slider">
-                <img src="./assets/IOT1.jpeg?v=20261214-2" class="slide active" alt="IoT GSM hardware board">
-                <img src="./assets/IOT2.jpeg?v=20261214-2" class="slide" alt="Bluetooth home automation app">
-                <img src="./assets/IOT3.jpeg?v=20261214-2" class="slide" alt="Transport management software dashboard">
+                <img src="./assets/IOT1.jpeg?v=20261214-2" class="slide active" alt="IoT GSM hardware board" loading="lazy" decoding="async">
+                <img src="./assets/IOT2.jpeg?v=20261214-2" class="slide" alt="Bluetooth home automation app" loading="lazy" decoding="async">
+                <img src="./assets/IOT3.jpeg?v=20261214-2" class="slide" alt="Transport management software dashboard" loading="lazy" decoding="async">
               </div>
 
             </div>
@@ -1547,8 +1548,8 @@
               <!-- Test and Production Image Slider -->
 
               <div class="auto-slider">
-                <img src="./assets/test1.jpeg?v=20261214-2" class="slide active" alt="PCB testing jig 1">
-                <img src="./assets/test2.jpeg?v=20261214-2" class="slide" alt="PCB testing jig 2">
+                <img src="./assets/test1.jpeg?v=20261214-2" class="slide active" alt="PCB testing jig 1" loading="lazy" decoding="async">
+                <img src="./assets/test2.jpeg?v=20261214-2" class="slide" alt="PCB testing jig 2" loading="lazy" decoding="async">
               </div>
 
             </div>
@@ -2060,7 +2061,7 @@
         <div class="wrap" style="padding-top:84px; padding-bottom:64px; position:relative; z-index:2;">
 
           <!-- Tibe Logo -->
-          <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations"
+          <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations" loading="lazy" decoding="async"
             style="display:block; width:min(440px, 85%); height:auto; object-fit:contain;">
 
           <!-- Main Tagline -->
@@ -2245,7 +2246,7 @@
       <footer style="background: #101412; color: #B4B4B4">
         <div class="wrap"
           style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px">
-          <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations"
+          <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations" loading="lazy" decoding="async"
             style="width: 140px; height: 35px; object-fit: contain">
           <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px">
             <a href="#key-numbers" style="color: #B4B4B4; text-decoration: none">About</a>
@@ -2490,12 +2491,12 @@ return {};
         }
         var c = list[current], ds = c.getAttribute('data-ds'), pages = +c.getAttribute('data-pages') || 0;
         var qr = c.querySelector('.pc-qr img'), shots = '';
-        for (var p = 1; p <= pages; p++) shots += '<img class="pd-page" loading="lazy" src="./assets/datasheet-pages/' + ds + '-' + p + '.jpg?v=20261214-2" alt="' + name + ' datasheet, page ' + p + '">';
+        for (var p = 1; p <= pages; p++) shots += '<img class="pd-page" ' + (p === 1 ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async" src="./assets/datasheet-pages/' + ds + '-' + p + '.jpg?v=20261215-1" alt="' + name + ' datasheet, page ' + p + '">';
         box.setAttribute('aria-label', name);
         box.innerHTML = '<div class="pd-in"><div class="pd-bar"><button data-go="back">Back</button><span><button data-go="-1">Previous</button> <button data-go="1">Next</button></span></div>' +
-          '<div class="pd-top"><img src="' + c.querySelector('.pc-photo img').getAttribute('src') + '" alt="' + name + '"><div><h2>' + name + '</h2><p>' + c.querySelector('p').innerHTML + '</p><ul>' + c.querySelector('ul').innerHTML + '</ul>' +
-          '<div class="pd-act"><a class="pd-main" href="#contact-form" data-go="ask">Send an enquiry</a>' + (ds ? '<a href="./datasheets/' + ds + '.pdf?v=20261214-2" target="_blank" rel="noopener">Download datasheet (PDF)</a>' : '') + '</div>' +
-          (qr ? '<img class="pd-qr" src="' + qr.getAttribute('src') + '" alt="QR code: datasheet">' : '') + '</div></div>' +
+          '<div class="pd-top"><img decoding="async" src="' + c.querySelector('.pc-photo img').getAttribute('src') + '" alt="' + name + '"><div><h2>' + name + '</h2><p>' + c.querySelector('p').innerHTML + '</p><ul>' + c.querySelector('ul').innerHTML + '</ul>' +
+          '<div class="pd-act"><a class="pd-main" href="#contact-form" data-go="ask">Send an enquiry</a>' + (ds ? '<a href="./datasheets/' + ds + '.pdf?v=20261215-1" target="_blank" rel="noopener">Download datasheet (PDF)</a>' : '') + '</div>' +
+          (qr ? '<img class="pd-qr" decoding="async" src="' + qr.getAttribute('src') + '" alt="QR code: datasheet">' : '') + '</div></div>' +
           (pages ? '<h3>Full datasheet</h3>' + shots : '') + '</div>';
         box.hidden = false; box.scrollTop = 0; document.body.style.overflow = 'hidden';
         box.querySelector('button').focus();
@@ -2670,7 +2671,7 @@ return {};
         var btn = e.target.closest && e.target.closest('#catalogue .pc-dl');
         if (!btn) return;
         e.preventDefault(); e.stopPropagation();
-        var url = './datasheets/' + btn.getAttribute('data-ds') + '.pdf?v=20261214-2';
+        var url = './datasheets/' + btn.getAttribute('data-ds') + '.pdf?v=20261215-1';
         var card = btn.closest('.pc-card'), h = card && card.querySelector('h4');
         var file = (h ? h.textContent.trim() : 'datasheet') + '-datasheet.pdf';
         var a = document.createElement('a');
@@ -2680,6 +2681,31 @@ return {};
       }, true);
       window.addEventListener('hashchange', render);
       var wait = setInterval(function () { if (cards().length) { clearInterval(wait); render(); } }, 200);
+
+      // Zero-waste prefetch on pointerdown/touchstart: starts fetching just before click without wasting bandwidth on stray hovers.
+      var prefetched = {};
+      function prefetchUrl(url, asType) {
+        if (!url || prefetched[url] || (navigator.connection && navigator.connection.saveData)) return;
+        prefetched[url] = true;
+        var l = document.createElement('link');
+        l.rel = 'prefetch';
+        if (asType) l.as = asType;
+        l.href = url;
+        document.head.appendChild(l);
+      }
+      function onIntent(e) {
+        var card = e.target.closest && e.target.closest('#catalogue .pc-card');
+        if (card) {
+          var ds = card.getAttribute('data-ds'), pages = +card.getAttribute('data-pages') || 0;
+          if (ds && pages > 0) prefetchUrl('./assets/datasheet-pages/' + ds + '-1.jpg?v=20261215-1', 'image');
+          return;
+        }
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (/^(?:iot-[a-z-]+\.html|index\.html)(?:[?#].*)?$/i.test(href)) prefetchUrl(href.split('#')[0], 'document');
+      }
+      document.addEventListener('pointerdown', onIntent, { passive: true, capture: true });
     })();
   </script>
 <script data-tibe-iot-anchor>

@@ -3,20 +3,141 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Thank You | tibe innovations</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --graphite:#101412; --spark:#14B557; --forest:#0B6B35; }
+    * { box-sizing: border-box; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid #E4E6E3; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+    .logo { display: flex; }
+    .logo img { width: 160px; height: 40px; object-fit: contain; }
+    .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .site-nav a { color: var(--graphite); text-decoration: none; font-weight: 500; }
+    .site-nav a:hover { color: var(--forest); }
+    .site-nav .nav-cta { background: var(--graphite); color: #FFF; padding: 11px 22px; border-radius: 999px; font-weight: 600; }
+    .site-nav .nav-cta:hover { background: var(--forest); color: #FFF; }
+    .nav-toggle { display: none; }
+    @media (max-width: 899px) {
+      .site-header .wrap { flex-wrap: nowrap; padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+      .logo img { width: 130px; height: 34px; }
+      .spacer { height: 65px !important; }
+      .nav-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; background: transparent; border: 1px solid #E4E6E3; border-radius: 10px; cursor: pointer; }
+      .nav-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--graphite); transition: transform .2s ease, opacity .2s ease; }
+      html.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      html.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+      html.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 20px 20px; background: #FFF; border-bottom: 1px solid #E4E6E3; box-shadow: 0 16px 32px rgba(16,20,18,.10); max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; }
+      html.nav-open .site-nav { display: flex; }
+      .site-nav a { display: block; padding: 15px 4px; font-size: 16px; border-bottom: 1px solid #E4E6E3; }
+      .site-nav .nav-cta { margin-top: 16px; padding: 14px 22px; text-align: center; border-bottom: 0; }
+    }
+  </style>
+  <link rel="stylesheet" href="./nav-menu.css?v=9">
 </head>
 
 <body style="margin:0; font-family:'Manrope', Arial, sans-serif; background:#F3F4F2; color:#101412;">
 
-  <header style="background:#FFFFFF; border-bottom:1px solid #E4E6E3; padding:18px 6%;">
-    <img src="./assets/3f5d81d5d7ceabcfa545e14b481d9abf.png?v=20261214-2"
-         alt="TIBE Innovations"
-         style="width:160px; height:40px; object-fit:contain;">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="tibe innovations home"><img src="./assets/tibe-logo-primary.png" alt="tibe innovations"></a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html#key-numbers">About</a>
+        <div class="nav-products">
+        <a href="index.html#catalogue">Products</a>
+        <div class="mega">
+        <div class="mega-list">
+        <a class="mega-all" href="index.html#catalogue">All products</a>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#solar-lighting">Solar and outdoor lighting</a>
+        <div class="mega-sub mega-sub-list mega-sub-solar"><div class="mega-col mega-col-areas"><a href="index.html#area-ssl-drivers">Solar street light drivers</a><a href="index.html#area-home-chargers">Home-light solar chargers</a><a href="index.html#area-inverter-drivers">Inverter outdoor light drivers</a><a href="index.html#area-smart-drivers">Smart street light drivers</a><a href="index.html#ssl-tool-info">Solar Street Light tool</a></div><div class="mega-col mega-col-products">
+        <div class="mega-topic"><a href="index.html#cat-mppt">Solar charge controllers: MPPT</a><div class="mega-models"><a href="index.html#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a><a href="index.html#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a><a href="index.html#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a><a href="index.html#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a><a href="index.html#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a><a href="index.html#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a><a href="index.html#product-TIB-SLD-AC-60">TIB-SLD-AC-60</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-pwm">Solar charge controllers: PWM</a><div class="mega-models"><a href="index.html#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a><a href="index.html#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a><a href="index.html#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-backup">Backup and hybrid lights</a><div class="mega-models"><a href="index.html#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a><a href="index.html#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a><a href="index.html#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-smart">Smart control and connectivity</a><div class="mega-models"><a href="index.html#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a><a href="index.html#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a><a href="index.html#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-aio">All-in-one solar street lights</a><div class="mega-models"><a href="index.html#product-TIB-AIO-10-6">TIB-AIO-10-6</a><a href="index.html#product-TIB-AIO-15-12">TIB-AIO-15-12</a><a href="index.html#product-TIB-AIO-20-18">TIB-AIO-20-18</a></div></div>
+        </div></div>
+        </div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#power-backup-ev">Power backup and EV charging</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="index.html#pb-ev-charger">2-wheeler EV chargers</a>
+        <a href="index.html#pb-router-ups">Router UPS driver card</a>
+        <a href="index.html#pb-computer-ups">High-efficiency computer UPS</a>
+        </div></div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#medical-wellness">Medical and wellness</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="index.html#mw-spirometer">Spirometer</a>
+        <a href="index.html#mw-haemoglobin">Haemoglobin meter</a>
+        <a href="index.html#mw-tija-tens">Tija* wearable TENS device</a>
+        </div></div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#iot-software">IoT and software</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="iot-bluetooth.html">Bluetooth home automation</a>
+        <a href="iot-gsm.html">GSM remote monitoring and logging</a>
+        <a href="iot-tms.html">Transport management software</a>
+        </div></div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#test-production">Test and production</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="index.html#tp-ac-burn-in">Programmable AC burn-in source</a>
+                    <a href="index.html#tp-aging-racks">Aging and life test racks</a>
+                    <a href="index.html#tp-pcb-jigs">PCB testing jigs</a>
+        </div></div>
+        </div>
+        <div class="mega-cat">
+        <div class="mega-groups">
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-mppt">Solar charge controllers: MPPT</a>
+        <a href="index.html#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a>
+        <a href="index.html#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a>
+        <a href="index.html#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a>
+        <a href="index.html#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a>
+        <a href="index.html#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a>
+        <a href="index.html#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a><a href="index.html#product-TIB-SLD-AC-60">TIB-SLD-AC-60</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-pwm">Solar charge controllers: PWM</a>
+        <a href="index.html#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a>
+        <a href="index.html#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a>
+        <a href="index.html#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-backup">Backup and hybrid lights</a>
+        <a href="index.html#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a>
+        <a href="index.html#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a>
+        <a href="index.html#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-smart">Smart control and connectivity</a>
+        <a href="index.html#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a>
+        <a href="index.html#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a>
+        <a href="index.html#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-aio">All-in-one solar street lights</a>
+        <a href="index.html#product-TIB-AIO-10-6">TIB-AIO-10-6</a>
+        <a href="index.html#product-TIB-AIO-15-12">TIB-AIO-15-12</a>
+        <a href="index.html#product-TIB-AIO-20-18">TIB-AIO-20-18</a>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        <a href="index.html#clients-partners">Clients</a>
+        <a href="index.html#our-team">Our Team</a>
+        <a href="index.html#contact-form" class="nav-cta">Send an enquiry</a>
+      </nav>
+    </div>
   </header>
+  <div style="height:77px" class="spacer"></div>
 
   <main style="min-height:65vh; display:flex; align-items:center; justify-content:center; padding:50px 20px; text-align:center;">
 
@@ -58,5 +179,18 @@
 
   </footer>
 
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.nav-toggle');
+      btn.addEventListener('click', function () {
+        var open = !root.classList.contains('nav-open');
+        root.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') root.classList.remove('nav-open'); });
+    })();
+  </script>
+  <script src="./nav-menu.js?v=1"></script>
+<script src="./nav-position.js?v=7"></script>
 </body>
 </html>

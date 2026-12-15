@@ -28,7 +28,7 @@ return [
     'smtp_password'   => 'REPLACE_WITH_MAILBOX_PASSWORD',
 
     // Sender & recipient (from_email should normally match smtp_username)
-    'from_email'      => 'info@tibeipower.com',
+    'from_email'      => 'noreply@tibeipower.com',
     'from_name'       => 'tibe innovations Website contact form',
     'to_email'        => 'anuj.singh@tibeipower.com',
     'to_name'         => 'Anuj Singh',

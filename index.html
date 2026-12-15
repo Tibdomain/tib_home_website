@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>tibe innovations Power &amp; Energy Systems</title>
   <script src="./vendor/react.js"></script>
   <script src="./vendor/react-dom.js"></script>
@@ -114,6 +114,7 @@
         .mega-title { display: block; padding: 6px 10px 10px; font: 600 16px 'Outfit', Arial, sans-serif; }
         .site-nav .mega a.mega-group { font-weight: 700; border-bottom: 2px solid #14B557; border-radius: 0; margin-bottom: 6px; min-height: 40px; }
         #catalogue h3.pc-group { scroll-margin-top: 90px; }
+        h3[id^="pb-"], h3[id^="mw-"], h3[id^="tp-"], h3#ssl-tool-info { scroll-margin-top: 96px; }
 
         @media (min-width: 900px) {
           .nav-products > a { display: inline-block; padding: 12px 6px; margin: -12px -6px; }
@@ -127,6 +128,7 @@
         /* Mobile / tablet navigation (below 900px): hamburger + slide-down panel */
         .nav-toggle { display: none; }
         .mega-all { display: none !important; }
+        .mega-models { display: none; }
         @media (max-width: 899px) {
           section { scroll-margin-top: 74px; }
           .site-header > .wrap { flex-wrap: nowrap !important; gap: 12px !important; padding-top: 10px !important; padding-bottom: 10px !important; }
@@ -152,6 +154,49 @@
           .site-nav .mega-cat { border-left: 0; padding-left: 0; }
           .site-nav .mega-groups { grid-template-columns: 1fr; gap: 6px; }
           .site-nav .mega a.mega-group { margin-top: 10px; min-height: 0; }
+        }
+
+
+        /* ===== Products dropdown: category list; hovering Solar opens its topics with models ===== */
+        :root { --sw: 275px; --mw: 198px; --aw: 208px; --tw: 242px; }
+        @media (min-width: 900px) and (max-width: 1439px) { :root { --sw: 244px; --mw: 176px; --aw: 192px; --tw: 222px; } .site-nav .mega .mega-sub a, .site-nav .mega .mega-models a { font-size: 13px; padding: 9px 8px; } }
+        @media (min-width: 900px) {
+          .nav-products::after { display: none !important; }
+          .site-nav .mega { left: calc(100% - 268px); transform: none; width: 256px; max-height: none; overflow: visible; grid-template-columns: 230px; gap: 12px; padding: 12px; }
+          .mega-cat { display: none; }
+          .mega-models { display: none; }
+          .mega-topic { position: relative; }
+          .mega-topic:hover > .mega-models, .mega-topic:focus-within > .mega-models { display: block; }
+          .mega-models { position: absolute; z-index: 6; top: -9px; left: 100%; right: auto; width: var(--mw, 198px); box-sizing: border-box; padding: 8px; background: #FFFFFF; border: 1px solid #E4E6E3; border-radius: 12px; box-shadow: 0 12px 28px rgba(16, 20, 18, 0.10); }
+          .mega-models::before { content: ''; position: absolute; top: 0; bottom: 0; left: -14px; width: 14px; }
+          .site-nav .mega-models a { padding: 10px 12px; font-size: 14.5px; }
+          .site-nav .mega-topic:hover > a, .site-nav .mega-topic:focus-within > a { background: #F3F4F2; color: var(--forest); }
+          .nav-products:hover .mega, .nav-products:focus-within .mega, .nav-products.menu-open .mega { display: grid; }
+          .nav-products.menu-closed .mega { display: none !important; }
+          .mega-all { display: none !important; }
+          .mega-list { display: flex; flex-direction: column; grid-column: 1; }
+          .site-nav .mega-list a { padding: 10px 12px; font-size: 14.5px; }
+          .site-nav .mega-item.has-sub > .mega-parent { display: flex; justify-content: space-between; align-items: center; gap: 8px; white-space: nowrap; }
+          .mega-item.has-sub > .mega-parent::after { content: '\203A'; font-size: 18px; line-height: 1; color: #5C625F; }
+          .mega-item.has-sub:hover > .mega-parent, .mega-item.has-sub:focus-within > .mega-parent { background: #F3F4F2; color: var(--forest); }
+          .mega-sub { display: none; position: absolute; top: 12px; bottom: 12px; left: 242px; right: 12px; box-sizing: border-box; padding: 0 0 0 12px; border-left: 1px solid #E4E6E3; overflow-y: auto; }
+          .mega-item.has-sub:hover > .mega-sub, .mega-item.has-sub:focus-within > .mega-sub { display: block; }
+          .mega-item.has-sub { position: relative; }
+          .mega-sub.mega-sub-list { z-index: 5; bottom: auto; right: auto; width: var(--sw, 275px); top: -9px; left: 100%; right: auto; padding: 8px; border: 1px solid #E4E6E3; border-radius: 12px; background: #FFFFFF; box-shadow: 0 12px 28px rgba(16, 20, 18, 0.10); overflow: visible; }
+          .site-nav .mega-sub-list a { padding: 10px 12px; font-size: 14.5px; }
+      /* Solar and outdoor lighting: two lists open together (the 4 topics + product topics); models open as a third list */
+      .mega-sub.mega-sub-list.mega-sub-solar { width: auto; white-space: normal; }
+      .mega-item.has-sub:hover > .mega-sub.mega-sub-solar, .mega-item.has-sub:focus-within > .mega-sub.mega-sub-solar { display: flex; align-items: flex-start; }
+      .mega-sub-solar .mega-col-areas { width: var(--aw, 208px); }
+  .mega-sub-solar .mega-col-products { width: var(--tw, 242px); }
+  .mega-sub-solar .mega-col {  box-sizing: border-box; flex: 0 0 auto; }
+      .mega-sub-solar .mega-col-products { border-left: 1px solid #E4E6E3; margin-left: 8px; padding-left: 8px; }
+        }
+        @media (max-width: 899px) {
+          .site-nav .mega-sub { display: block; padding: 0 0 4px 14px; }
+          .site-nav .mega-sub a { font-size: 14px; }
+          .site-nav .mega-parent { font-weight: 600; }
+      .site-nav .mega-sub-solar .mega-col-areas { padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid #E4E6E3; }
         }
 
         /* Hero & Dark Surface Backgrounds */
@@ -580,6 +625,8 @@
 
         #solar-lighting .auto-slider, #iot-software .auto-slider { background: #FFFFFF; }
         #solar-lighting .slide[src*="ssl-tool"], #iot-software .slide[src*="IOT3"] { object-fit: contain; }
+        #iot-software .slide[src*="IOT2"] { object-fit: contain; background: #080E28; }
+        #iot-software .slide[src*="IOT3"] { background: #F7F8FA; }
         #solar-lighting .pc-qr { margin-top: 14px; }
         #solar-lighting .pc-qr img { width: 72px; height: 72px; }
         /* Solar section: image with the SSL tool below it, ending level with the text */
@@ -596,6 +643,14 @@
         .iot-teaser-list li { padding: 16px 0; border-bottom: 1px solid #B4B4B4; }
         .iot-teaser-list strong { display: block; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600; margin-bottom: 4px; }
         .iot-teaser-list span { color: #5C625F; font-size: 16px; line-height: 1.5; }
+        .iot-row { display: block; color: inherit; text-decoration: none; }
+        .iot-row strong { display: block; width: fit-content; color: #101412; text-decoration: underline; text-decoration-color: rgba(20,181,87,.0); text-underline-offset: 5px; text-decoration-thickness: 2px; transition: color .2s ease, text-decoration-color .2s ease; }
+        .iot-row:hover strong { color: #0B6B35; text-decoration-color: #14B557; }
+        .iot-teaser-list li { scroll-margin-top: 260px; transition: background-color .4s ease; }
+        .iot-teaser-list li:target, .iot-teaser-list li.iot-hl { background: #F0F9F3; box-shadow: inset 4px 0 0 #14B557; }
+        .iot-teaser-list li:target .iot-row, .iot-teaser-list li.iot-hl .iot-row { padding-left: 16px; }
+        .iot-teaser-list li:target .iot-row strong, .iot-teaser-list li.iot-hl .iot-row strong { color: #0B6B35; }
+        .iot-row:focus-visible { outline: 2px solid #14B557; outline-offset: 4px; border-radius: 6px; }
         .btn-dark { display: inline-block; background: var(--graphite); color: #FFFFFF; padding: 13px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; }
         .btn-dark:hover { background: var(--forest); color: #FFFFFF; transform: translateY(-1px); }
         #catalogue .wrap > h3.pc-group:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
@@ -620,8 +675,6 @@
         #catalogue .pc-photo { position: relative; height: 210px !important; padding: 18px !important; box-sizing: border-box; border: 0; border-bottom: 1px solid #EEF0ED; background: radial-gradient(circle at 50% 40%, #FFFFFF 0%, #F3F4F2 100%) !important; overflow: hidden; }
         #catalogue .pc-photo img { width: 100%; height: 100%; object-fit: contain; transition: transform .45s ease; }
         #catalogue .pc-card:hover .pc-photo img, #catalogue .pc-card:focus-visible .pc-photo img { transform: scale(1.08); }
-        #catalogue .pc-photo::after { content: 'View details \2192'; position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 12px); opacity: 0; background: #101412; color: #FFFFFF; font: 600 12px 'Manrope', Arial, sans-serif; padding: 7px 14px; border-radius: 999px; white-space: nowrap; transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
-        #catalogue .pc-card:hover .pc-photo::after, #catalogue .pc-card:focus-visible .pc-photo::after { opacity: 1; transform: translate(-50%, 0); }
         #catalogue .pc-body { padding: 18px 20px 22px !important; flex: 1; }
         #catalogue .pc-body h4 { font-size: 18px; font-weight: 600; margin: 0 0 8px; color: #101412; letter-spacing: .1px; }
         #catalogue .pc-body h4::after { content: ''; display: block; width: 28px; height: 3px; background: #14B557; border-radius: 2px; margin-top: 8px; transition: width .3s ease; }
@@ -645,8 +698,10 @@
         /* Datasheet download icon on each product image */
         #catalogue .pc-photo .pc-dl { position: absolute; top: 8px; left: 8px; z-index: 3; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: #FFFFFF; color: #0B6B35; border: 1px solid #E4E6E3; border-radius: 50%; box-shadow: 0 1px 4px rgba(16,20,18,0.10); cursor: pointer; transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease; }
         #catalogue .pc-photo .pc-dl:hover, #catalogue .pc-photo .pc-dl:focus-visible { background: #14B557; color: #FFFFFF; border-color: #14B557; transform: scale(1.1); outline: none; }
-        #pd { position: fixed; inset: 0; z-index: 10000; background: #FFFFFF; color: #101412; overflow-y: auto; font-family: 'Manrope', Arial, sans-serif; }
+        #pd { position: fixed; inset: 77px 0 0 0; z-index: 10000; background: #FFFFFF; color: #101412; overflow-y: auto; font-family: 'Manrope', Arial, sans-serif; }
         #pd[hidden] { display: none; }
+        .site-header { z-index: 10001 !important; }
+        @media (max-width: 899px) { #pd { top: 65px; } }
         .pd-in { max-width: 960px; margin: 0 auto; padding: 0 20px 60px; }
         .pd-bar { position: sticky; top: 0; background: #FFFFFF; display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px solid #E4E6E3; }
         .pd-bar button, .pd-act a { font: 600 14px 'Manrope', Arial, sans-serif; padding: 10px 16px; border-radius: 8px; border: 1px solid #101412; background: #FFFFFF; color: #101412; cursor: pointer; text-decoration: none; }
@@ -658,6 +713,25 @@
         .pd-act a.pd-main { background: #101412; color: #FFFFFF; }
         .pd-qr { width: 100px; height: 100px; margin-top: 18px; image-rendering: pixelated; }
         .pd-page { display: block; width: 100%; height: auto; border: 1px solid #E4E6E3; margin-top: 16px; }
+
+        /* Contact icons: same look as the WhatsApp icon */
+        .tibe-ci { display: inline-flex; vertical-align: middle; margin-right: 8px; line-height: 0; flex: 0 0 auto; }
+        #contact-final a[href^="mailto:"] { overflow-wrap: anywhere; }
+
+        /* Responsive hardening for every screen size */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        img, video, iframe { max-width: 100%; }
+        @media (min-width: 1800px) { .wrap { max-width: 1400px; } }
+        @media (max-width: 899px) {
+          .wrap { padding-left: max(20px, env(safe-area-inset-left)); padding-right: max(20px, env(safe-area-inset-right)); }
+        }
+        /* Phones turned sideways: shorter hero so the first screen is not wasted */
+        @media (max-height: 520px) and (orientation: landscape) {
+          #top { min-height: 0 !important; }
+          #top > .wrap { padding-top: 96px !important; padding-bottom: 48px !important; }
+          #top > .wrap > img { width: min(280px, 40%) !important; margin-bottom: 22px !important; }
+          #top h1 { font-size: clamp(30px, 6vw, 44px) !important; margin-bottom: 14px !important; }
+        }
       </style>
     </helmet>
     <div style="font-family: 'Manrope', Arial, sans-serif; color: #101412; width: 100%">
@@ -675,51 +749,83 @@
             <div class="nav-products">
               <a href="#catalogue">Products</a>
               <div class="mega">
-                <div class="mega-col">
-                  <span class="mega-title">Products</span>
-                  <a class="mega-all" href="#catalogue">All products</a>
-                  <a href="#solar-lighting">Solar and outdoor lighting</a>
-                  <a href="#power-backup-ev">Power backup and EV charging</a>
-                  <a href="#medical-wellness">Medical and wellness</a>
-                  <a href="iot-software.html">IoT and software</a>
-                  <a href="#test-production">Test and production</a>
+                <div class="mega-list">
+                <a class="mega-all" href="#catalogue">All products</a>
+                <div class="mega-item has-sub">
+                  <a class="mega-parent" href="#solar-lighting">Solar and outdoor lighting</a>
+                  <div class="mega-sub mega-sub-list mega-sub-solar"><div class="mega-col mega-col-areas"><a href="#area-ssl-drivers">Solar street light drivers</a><a href="#area-home-chargers">Home-light solar chargers</a><a href="#area-inverter-drivers">Inverter outdoor light drivers</a><a href="#area-smart-drivers">Smart street light drivers</a><a href="#ssl-tool-info">Solar Street Light tool</a></div><div class="mega-col mega-col-products">
+                    <div class="mega-topic"><a href="#cat-mppt">Solar charge controllers: MPPT</a><div class="mega-models"><a href="#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a><a href="#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a><a href="#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a><a href="#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a><a href="#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a><a href="#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a><a href="#product-TIB-SLD-AC-60">TIB-SLD-AC-60</a></div></div>
+                    <div class="mega-topic"><a href="#cat-pwm">Solar charge controllers: PWM</a><div class="mega-models"><a href="#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a><a href="#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a><a href="#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a></div></div>
+                    <div class="mega-topic"><a href="#cat-backup">Backup and hybrid lights</a><div class="mega-models"><a href="#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a><a href="#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a><a href="#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a></div></div>
+                    <div class="mega-topic"><a href="#cat-smart">Smart control and connectivity</a><div class="mega-models"><a href="#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a><a href="#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a><a href="#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a></div></div>
+                    <div class="mega-topic"><a href="#cat-aio">All-in-one solar street lights</a><div class="mega-models"><a href="#product-TIB-AIO-10-6">TIB-AIO-10-6</a><a href="#product-TIB-AIO-15-12">TIB-AIO-15-12</a><a href="#product-TIB-AIO-20-18">TIB-AIO-20-18</a></div></div>
+                  </div></div>
+                </div>
+                <div class="mega-item has-sub">
+                  <a class="mega-parent" href="#power-backup-ev">Power backup and EV charging</a>
+                  <div class="mega-sub mega-sub-list">
+                    <a href="#pb-ev-charger">2-wheeler EV chargers</a>
+                    <a href="#pb-router-ups">Router UPS driver card</a>
+                    <a href="#pb-computer-ups">High-efficiency computer UPS</a>
+                  </div></div>
+                <div class="mega-item has-sub">
+                  <a class="mega-parent" href="#medical-wellness">Medical and wellness</a>
+                  <div class="mega-sub mega-sub-list">
+                    <a href="#mw-spirometer">Spirometer</a>
+                    <a href="#mw-haemoglobin">Haemoglobin meter</a>
+                    <a href="#mw-tija-tens">Tija* wearable TENS device</a>
+                  </div></div>
+                <div class="mega-item has-sub">
+                  <a class="mega-parent" href="#iot-software">IoT and software</a>
+                  <div class="mega-sub mega-sub-list">
+                    <a href="iot-bluetooth.html">Bluetooth home automation</a>
+                    <a href="iot-gsm.html">GSM remote monitoring and logging</a>
+                    <a href="iot-tms.html">Transport management software</a>
+                  </div></div>
+                <div class="mega-item has-sub">
+                  <a class="mega-parent" href="#test-production">Test and production</a>
+                  <div class="mega-sub mega-sub-list">
+                    <a href="#tp-ac-burn-in">Programmable AC burn-in source</a>
+                    <a href="#tp-aging-racks">Aging and life test racks</a>
+                    <a href="#tp-pcb-jigs">PCB testing jigs</a>
+                  </div></div>
                 </div>
                 <div class="mega-cat">
                   <div class="mega-groups">
-                    <div class="mega-col">
-                      <a class="mega-group" href="#cat-mppt">Solar charge controllers: MPPT</a>
-                      <a href="#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a>
-                      <a href="#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a>
-                      <a href="#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a>
-                      <a href="#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a>
-                      <a href="#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a>
-                      <a href="#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a>
+                      <div class="mega-col">
+                        <a class="mega-group" href="#cat-mppt">Solar charge controllers: MPPT</a>
+                        <a href="#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a>
+                        <a href="#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a>
+                        <a href="#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a>
+                        <a href="#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a>
+                        <a href="#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a>
+                        <a href="#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a><a href="#product-TIB-SLD-AC-60">TIB-SLD-AC-60</a>
+                      </div>
+                      <div class="mega-col">
+                        <a class="mega-group" href="#cat-pwm">Solar charge controllers: PWM</a>
+                        <a href="#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a>
+                        <a href="#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a>
+                        <a href="#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a>
+                      </div>
+                      <div class="mega-col">
+                        <a class="mega-group" href="#cat-backup">Backup and hybrid lights</a>
+                        <a href="#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a>
+                        <a href="#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a>
+                        <a href="#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a>
+                      </div>
+                      <div class="mega-col">
+                        <a class="mega-group" href="#cat-smart">Smart control and connectivity</a>
+                        <a href="#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a>
+                        <a href="#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a>
+                        <a href="#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a>
+                      </div>
+                      <div class="mega-col">
+                        <a class="mega-group" href="#cat-aio">All-in-one solar street lights</a>
+                        <a href="#product-TIB-AIO-10-6">TIB-AIO-10-6</a>
+                        <a href="#product-TIB-AIO-15-12">TIB-AIO-15-12</a>
+                        <a href="#product-TIB-AIO-20-18">TIB-AIO-20-18</a>
+                      </div>
                     </div>
-                    <div class="mega-col">
-                      <a class="mega-group" href="#cat-pwm">Solar charge controllers: PWM</a>
-                      <a href="#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a>
-                      <a href="#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a>
-                      <a href="#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a>
-                    </div>
-                    <div class="mega-col">
-                      <a class="mega-group" href="#cat-backup">Backup and hybrid lights</a>
-                      <a href="#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a>
-                      <a href="#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a>
-                      <a href="#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a>
-                    </div>
-                    <div class="mega-col">
-                      <a class="mega-group" href="#cat-smart">Smart control and connectivity</a>
-                      <a href="#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a>
-                      <a href="#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a>
-                      <a href="#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a>
-                    </div>
-                    <div class="mega-col">
-                      <a class="mega-group" href="#cat-aio">All-in-one solar street lights</a>
-                      <a href="#product-TIB-AIO-10-6">TIB-AIO-10-6</a>
-                      <a href="#product-TIB-AIO-15-12">TIB-AIO-15-12</a>
-                      <a href="#product-TIB-AIO-20-18">TIB-AIO-20-18</a>
-                    </div>
-                  </div>
                 </div>
               </div>
             </div>
@@ -971,7 +1077,7 @@
 
               <!-- Card 04 -->
 
-              <a href="iot-software.html" class="tibe-card tibe-card-link"
+              <a href="#iot-software" class="tibe-card tibe-card-link"
                 style="padding: 28px 22px; min-height: 290px; box-sizing: border-box">
 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin: 0 0 34px">
@@ -1019,7 +1125,7 @@
 
               <div>
 
-                <div style="padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
+                <div id="area-ssl-drivers" style="scroll-margin-top: 96px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Solar street light drivers
@@ -1030,7 +1136,7 @@
 
                 </div>
 
-                <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
+                <div id="area-home-chargers" style="scroll-margin-top: 96px; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Home-light solar chargers
@@ -1041,7 +1147,7 @@
 
                 </div>
 
-                <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
+                <div id="area-inverter-drivers" style="scroll-margin-top: 96px; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Inverter outdoor light drivers
@@ -1052,7 +1158,7 @@
 
                 </div>
 
-                <div style="padding-top: 20px; padding-bottom: 0">
+                <div id="area-smart-drivers" style="scroll-margin-top: 96px; padding-top: 20px; padding-bottom: 0">
                   <h3
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Smart street light drivers
@@ -1077,7 +1183,7 @@
 
                 <div>
                   <div class="ssl-head">
-<h3
+<h3 id="ssl-tool-info"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Solar Street Light tool
                   </h3>
@@ -1104,6 +1210,7 @@
 <article class="pc-card" tabindex="0" role="button" data-ds="1" data-pages="3"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M150-90.jpg?v=20261214-2" alt="TIB-SSL-M150-90" loading="lazy"><img class="pc-photo-qr" src="./assets/products/qr-ds-1.png?v=20261214-2" alt="QR code: scan for datasheet" loading="lazy"><button type="button" class="pc-dl" data-ds="1" aria-label="Download datasheet: TIB-SSL-M150-90" title="Download datasheet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></button></div><div class="pc-body"><h4>TIB-SSL-M150-90</h4><p>One compact board for standalone solar lighting: a 150 W synchronous-buck MPPT charger and a 90 W synchronous-boost LED driver, with 8-stage dimming, PIR and dusk/dawn control.</p><button type="button" class="pc-more" aria-expanded="false">Read more</button><ul><li>150 W panel, &gt;98% tracking</li><li>9–15 V battery</li><li>90 W LED, 18–36 V</li><li>GSM / Bluetooth remote</li></ul><a class="pc-qr" href="./datasheets/1.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-1.png?v=20261214-2" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
 <article class="pc-card" tabindex="0" role="button" data-ds="10" data-pages="4"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M250-120.jpg?v=20261214-2" alt="TIB-SSL-M250-120" loading="lazy"><img class="pc-photo-qr" src="./assets/products/qr-ds-10.png?v=20261214-2" alt="QR code: scan for datasheet" loading="lazy"><button type="button" class="pc-dl" data-ds="10" aria-label="Download datasheet: TIB-SSL-M250-120" title="Download datasheet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></button></div><div class="pc-body"><h4>TIB-SSL-M250-120</h4><p>A high-power board for 12 V solar street lighting: a 250 W synchronous-buck MPPT charger and a 120 W synchronous-boost LED driver on a U-type heatsink, with 8-stage dimming, PIR and dusk/dawn control.</p><button type="button" class="pc-more" aria-expanded="false">Read more</button><ul><li>250 W panel, 26 V max VOC</li><li>9–15 V battery</li><li>120 W LED, 18–42 V</li><li>U-type heatsink, 121 × 84 × 41 mm</li></ul><a class="pc-qr" href="./datasheets/10.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-10.png?v=20261214-2" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
 <article class="pc-card" tabindex="0" role="button" data-ds="11" data-pages="4"><div class="pc-photo"><img src="./assets/products/TIB-SSL-M330-180-24V.jpg?v=20261214-2" alt="TIB-SSL-M330-180-24V" loading="lazy"><img class="pc-photo-qr" src="./assets/products/qr-ds-11.png?v=20261214-2" alt="QR code: scan for datasheet" loading="lazy"><button type="button" class="pc-dl" data-ds="11" aria-label="Download datasheet: TIB-SSL-M330-180-24V" title="Download datasheet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></button></div><div class="pc-body"><h4>TIB-SSL-M330-180-24V</h4><p>A high-power board for 24 V solar street lighting: a 330 W synchronous-buck MPPT charger and a 180 W synchronous-boost LED driver on a U-type heatsink, with 8-stage dimming, PIR and dusk/dawn control.</p><button type="button" class="pc-more" aria-expanded="false">Read more</button><ul><li>330 W panel, 50 V max VOC</li><li>18–29 V battery</li><li>180 W LED, 36–48 V</li><li>U-type heatsink, 121 × 84 × 41 mm</li></ul><a class="pc-qr" href="./datasheets/11.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-11.png?v=20261214-2" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
+<article class="pc-card" tabindex="0" role="button" data-ds="17" data-pages="4"><div class="pc-photo"><img src="./assets/products/TIB-SLD-AC-60.jpg?v=20261214-2" alt="TIB-SLD-AC-60" loading="lazy"><img class="pc-photo-qr" src="./assets/products/qr-ds-17.png?v=20261214-2" alt="QR code: scan for datasheet" loading="lazy"><button type="button" class="pc-dl" data-ds="5" aria-label="Download datasheet: TIB-SLD-AC-60" title="Download datasheet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></button></div><div class="pc-body"><h4>TIB-SLD-AC-60</h4><p>A 60 W smart AC-DC LED driver for street lighting. Its astronomical clock (real-time clock) runs a full year of on/off and dimming schedules, with dusk/dawn, motion sensing and remote management through a GSM or Bluetooth attachment.</p><button type="button" class="pc-more" aria-expanded="false">Read more</button><ul><li>60 W max, 60 V / 1 A output</li><li>120–280 V AC input, 5 kV surge</li><li>Astronomical clock, 12 dimming levels</li><li>Dusk/dawn, motion, GSM / Bluetooth</li></ul><a class="pc-qr" href="./datasheets/17.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-17.png?v=20261214-2" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
 </div>
 <h3 id="cat-pwm" class="pc-group">Solar charge controllers: PWM</h3><p class="pc-sub">Home, signboard, bus-stop and village solar lighting</p><div class="pc-grid">
 <article class="pc-card" tabindex="0" role="button" data-ds="6" data-pages="3"><div class="pc-photo"><img src="./assets/products/TIB-SSL-P5-24.jpg?v=20261214-2" alt="TIB-SSL-P5-24" loading="lazy"><img class="pc-photo-qr" src="./assets/products/qr-ds-6.png?v=20261214-2" alt="QR code: scan for datasheet" loading="lazy"><button type="button" class="pc-dl" data-ds="6" aria-label="Download datasheet: TIB-SSL-P5-24" title="Download datasheet"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg></button></div><div class="pc-body"><h4>TIB-SSL-P5-24</h4><p>A compact board for low-voltage solar lighting: a 5 A PWM charger and a 24 W buck LED driver for 6–9 V LEDs, with dimming, PIR, dusk/dawn and optional GSM/Bluetooth.</p><button type="button" class="pc-more" aria-expanded="false">Read more</button><ul><li>5 A charging, 0.1 V max drop</li><li>9–15 V battery</li><li>24 W LED, 6–9 V</li><li>68 × 26 mm</li></ul><a class="pc-qr" href="./datasheets/6.pdf?v=20261214-2" target="_blank" rel="noopener"><img src="./assets/products/qr-ds-6.png?v=20261214-2" alt="QR code: datasheet" loading="lazy"><span>Scan or click here</span></a></div></article>
@@ -1226,7 +1333,7 @@
                 
 
                 <div style="padding-top: 0; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
+                  <h3 id="pb-ev-charger"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     2-wheeler EV chargers
                   </h3>
@@ -1237,7 +1344,7 @@
                 </div>
 
                 <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
+                  <h3 id="pb-router-ups"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Router UPS driver card
                   </h3>
@@ -1248,7 +1355,7 @@
                 </div>
 
                 <div style="padding-top: 20px">
-                  <h3
+                  <h3 id="pb-computer-ups"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     High-efficiency computer UPS
                   </h3>
@@ -1294,7 +1401,7 @@
               <div>
 
                 <div style="padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
+                  <h3 id="mw-spirometer"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Spirometer
                   </h3>
@@ -1305,7 +1412,7 @@
                 </div>
 
                 <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
+                  <h3 id="mw-haemoglobin"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Haemoglobin meter
                   </h3>
@@ -1315,7 +1422,7 @@
                 </div>
 
                 <div style="padding-top: 20px">
-                  <h3
+                  <h3 id="mw-tija-tens"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Tija* wearable TENS device
                   </h3>
@@ -1368,12 +1475,10 @@
                 </p>
 
                 <ul class="iot-teaser-list">
-                  <li><strong>Bluetooth home automation</strong><span>Control lights and fans from a smartphone</span></li>
-                  <li><strong>GSM remote monitoring and logging</strong><span>Track, log and control devices from one screen</span></li>
-                  <li><strong>Transport management software</strong><span>Trips, billing and fleet in one system</span></li>
+                  <li id="iot-home-automation"><a class="iot-row" href="iot-bluetooth.html"><div><strong>Bluetooth home automation</strong><span>Control lights and fans from a smartphone</span></div></a></li>
+                  <li id="iot-gsm-monitoring"><a class="iot-row" href="iot-gsm.html"><div><strong>GSM remote monitoring and logging</strong><span>Track, log and control devices from one screen</span></div></a></li>
+                  <li id="iot-transport-software"><a class="iot-row" href="iot-tms.html"><div><strong>Transport management software</strong><span>Trips, billing and fleet in one system</span></div></a></li>
                 </ul>
-
-                <a class="btn-dark" href="iot-software.html">View IoT and software details <span aria-hidden="true">&rarr;</span></a>
               </div>
 
               <div class="auto-slider">
@@ -1408,7 +1513,7 @@
               <div>
 
                 <div style="padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
+                  <h3 id="tp-ac-burn-in"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Programmable AC burn-in source
                   </h3>
@@ -1418,7 +1523,7 @@
                 </div>
 
                 <div style="padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid #B4B4B4">
-                  <h3
+                  <h3 id="tp-aging-racks"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     Aging and life test racks
                   </h3>
@@ -1428,7 +1533,7 @@
                 </div>
 
                 <div style="padding-top: 20px">
-                  <h3
+                  <h3 id="tp-pcb-jigs"
                     style="margin: 0 0 8px; color: #101412; font-family: 'Outfit', Arial, sans-serif; font-size: 21px; font-weight: 600">
                     PCB testing jigs
                   </h3>
@@ -1984,9 +2089,11 @@
               </h3>
 
               <p style="font-size:16px; line-height:1.8; color:#C4C8C5; margin:0;">
-                +91 98115 50918<br>
-                anuj.singh@tibeipower.com<br>
-                www.tibeipower.com
+                <span data-tibe-phone></span>
+                <span class="tibe-ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14B557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:anuj.singh@tibeipower.com" style="color:inherit; text-decoration:underline; text-underline-offset:3px;">anuj.singh@tibeipower.com</a><br>
+                <span class="tibe-ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14B557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><a href="mailto:info@tibeipower.com" style="color:inherit; text-decoration:underline; text-underline-offset:3px;">info@tibeipower.com</a><br>
+                <span class="tibe-ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14B557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><a href="#contact-form" style="color:#14B557; font-weight:700;">Contact us</a><br>
+                <span class="tibe-ci" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14B557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>www.tibeipower.com
               </p>
             </div>
 
@@ -1997,9 +2104,9 @@
                 Office and manufacturing
               </h3>
 
-              <p style="font-size:16px; line-height:1.8; color:#C4C8C5; margin:0;">
-                B 67/2, Fourth Floor, Phase 2<br>
-                Naraina Industrial Area, New Delhi-110028
+              <p style="font-size:16px; line-height:1.8; color:#C4C8C5; margin:0; display:flex; align-items:flex-start;">
+                <span class="tibe-ci" style="margin-top:6px" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#14B557" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><span>B 67/2, Fourth Floor, Phase 2<br>
+                Naraina Industrial Area, New Delhi-110028</span>
               </p>
             </div>
 
@@ -2412,7 +2519,13 @@ return {};
             var input = document.getElementById('contactProduct');
             if (input) input.value = name;
             var form = document.getElementById('contact-form');
-            if (form) form.scrollIntoView();
+            if (form) {
+              // Jump straight to the contact section (no smooth scrolling through the sections in between).
+              var de = document.documentElement, prevSB = de.style.scrollBehavior;
+              var jump = function () { de.style.scrollBehavior = 'auto'; form.scrollIntoView({ behavior: 'instant', block: 'start' }); de.style.scrollBehavior = prevSB; };
+              jump();
+              requestAnimationFrame(jump);
+            }
             return;
           }
           var list = cards(), n = list[(current + +g + list.length) % list.length];
@@ -2488,6 +2601,7 @@ return {};
           return;
         }
         history.pushState(null, '', targetHash);
+        if (typeof box !== 'undefined' && !box.hidden) { opened = false; render(); }
         if (target) requestAnimationFrame(function () { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       }, true);
 
@@ -2568,6 +2682,53 @@ return {};
       var wait = setInterval(function () { if (cards().length) { clearInterval(wait); render(); } }, 200);
     })();
   </script>
+<script data-tibe-iot-anchor>
+  /* Back from an IoT product page: bring that product's row into view (page content renders after load, so the browser's own anchor jump misses it). */
+  (function () {
+    var IDS = { 'iot-home-automation': 1, 'iot-gsm-monitoring': 1, 'iot-transport-software': 1 };
+    var tries = 0;
+    function target() { var h = decodeURIComponent((location.hash || '').slice(1)); return IDS[h] ? document.getElementById(h) : null; }
+    function go() {
+      var el = target(); if (!el) return;
+      document.querySelectorAll('.iot-teaser-list li.iot-hl').forEach(function (n) { if (n !== el) n.classList.remove('iot-hl'); });
+      el.classList.add('iot-hl');
+      var sec = document.getElementById('iot-software'), hdr = 90, y = window.scrollY;
+      /* Prefer showing the section heading with the row below it; if the row would fall off screen (small phones), centre the row instead. */
+      var r = el.getBoundingClientRect(), want = null;
+      if (sec) {
+        var st = sec.getBoundingClientRect().top;
+        if (r.bottom - st + hdr < window.innerHeight - 24) want = y + st - hdr;
+      }
+      if (want === null) want = y + r.top - (window.innerHeight - r.height) / 2;
+      if (Math.abs(want - y) > 4) window.scrollTo({ top: want, behavior: 'instant' });
+    }
+    function run() { tries += 1; go(); if (tries < 14) setTimeout(run, 250); }
+    function stop() { tries = 99; }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true, once: true }); });
+    window.addEventListener('hashchange', function () { tries = 0; run(); });
+    if (document.readyState === 'complete') run(); else window.addEventListener('load', run);
+  })();
+</script>
+<script data-tibe-section-anchor>
+  /* Opening index.html#section from another page: the sections are rendered after load,
+     so scroll to the section once it exists, and again while the layout settles. */
+  (function () {
+    var timers = [];
+    function go() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (!id || id.indexOf('product-') === 0 || id.indexOf('iot-home') === 0 || id.indexOf('iot-gsm') === 0 || id.indexOf('iot-transport') === 0) return;
+      var el = document.getElementById(id);
+      if (el && !el.closest('x-dc')) el.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
+    function stop() { timers.forEach(clearTimeout); }
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true, once: true }); });
+    window.addEventListener('load', function () {
+      timers = [0, 200, 500, 900, 1500, 2500].map(function (t) { return setTimeout(go, t); });
+    });
+  })();
+</script>
+<script src="./contact-widgets.js?v=3"></script>
+<script src="./nav-position.js?v=7"></script>
 </body>
 
 </html>

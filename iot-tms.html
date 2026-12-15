@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Transport management software | tibe innovations</title>
+  <meta name="description" content="Transport management software (TMS) from tibe innovations: a web portal for trips, LR booking, GST billing and fleet management.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap">
+  <style>
+    :root { --graphite:#101412; --spark:#14B557; --forest:#0B6B35; --stone:#5C625F; --rule:#B4B4B4; --mist:#F3F4F2; --paper:#FFFFFF; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--graphite); font-family: 'Manrope', Arial, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    a { color: var(--forest); transition: color .2s ease, background-color .2s ease, transform .2s ease, border-color .2s ease; }
+    a:hover { color: var(--graphite); }
+    section { scroll-margin-top: 78px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
+
+    /* Header */
+    .site-header { position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; border-bottom: 1px solid #E4E6E3; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+    .logo { display: flex; }
+    .logo img { width: 160px; height: 40px; object-fit: contain; }
+    .site-nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+    .site-nav a { color: var(--graphite); text-decoration: none; font-weight: 500; }
+    .site-nav a:hover { color: var(--forest); }
+    .site-nav .nav-cta { background: var(--graphite); color: #FFF; padding: 11px 22px; border-radius: 999px; font-weight: 600; }
+    .site-nav .nav-cta:hover { background: var(--forest); color: #FFF; transform: translateY(-1px); }
+    .nav-toggle { display: none; }
+    .spacer { height: 77px; }
+
+    /* Page intro */
+    .page-hero { background: var(--mist); border-bottom: 1px solid #E4E6E3; }
+    .page-hero .wrap { padding-top: 52px; padding-bottom: 64px; }
+    .crumbs { margin: 0 0 24px; font-size: 14px; color: var(--stone); }
+    .crumbs a { text-decoration: none; font-weight: 600; }
+    h1 { margin: 0 0 20px; font-family: 'Outfit', Arial, sans-serif; font-weight: 300; font-size: clamp(40px, 6vw, 68px); line-height: 1.1; letter-spacing: -.015em; }
+    .dot { color: var(--spark); }
+    .lead { margin: 0 0 30px; max-width: 760px; font-size: 20px; line-height: 1.6; color: var(--stone); }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chips a { padding: 10px 18px; border: 1px solid #D5D8D4; border-radius: 999px; background: #FFF; color: var(--graphite); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .chips a:hover { border-color: var(--spark); color: var(--forest); }
+
+    /* Product sections */
+    .prod { border-bottom: 1px solid #E4E6E3; }
+    .prod.alt { background: var(--mist); }
+    .prod .wrap { padding-top: 72px; padding-bottom: 72px; }
+    .prod-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+    .prod.flip .prod-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+    .prod.flip .prod-media { order: -1; }
+    .eyebrow { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--forest); }
+    h2 { margin: 0 0 20px; font-family: 'Outfit', Arial, sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 44px); line-height: 1.2; }
+    .desc { margin: 0 0 28px; font-size: 17px; line-height: 1.65; color: var(--stone); }
+    h3 { margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); }
+    .features { list-style: none; margin: 0 0 30px; padding: 0; border-top: 1px solid var(--rule); }
+    .features li { position: relative; padding: 12px 0 12px 28px; border-bottom: 1px solid #D9DCD8; font-size: 16px; line-height: 1.5; }
+    .features li::before { content: ""; position: absolute; left: 4px; top: 20px; width: 9px; height: 9px; border-radius: 50%; background: var(--spark); }
+    .doc { display: inline-flex; align-items: center; gap: 16px; text-decoration: none; }
+    .doc img { width: 84px; height: 84px; border: 1px solid #E4E6E3; border-radius: 8px; background: #FFF; image-rendering: pixelated; }
+    .doc strong { display: block; color: var(--forest); font-size: 15px; }
+    .doc small { display: block; margin-top: 2px; color: var(--stone); font-size: 13px; }
+    .doc:hover strong { color: var(--graphite); }
+    .prod-media { aspect-ratio: 1 / 1; width: 100%; max-width: 560px; margin: 0 auto; overflow: hidden; border: 1px solid #E4E6E3; border-radius: 14px; background: #FFF; box-shadow: 0 12px 32px rgba(16,20,18,.05); }
+    .prod-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .prod-media img.contain { object-fit: contain; }
+
+    /* Product images match the height of the text beside them */
+    @media (min-width: 900px) {
+      .prod-grid { align-items: stretch; }
+      .prod-media { position: relative; aspect-ratio: auto; height: 100%; }
+      .prod-media img { position: absolute; inset: 0; }
+      .prod-grid .doc { display: flex; width: fit-content; }
+    }
+    #transport-software .prod-media { background: #F8F9FA; max-width: none; }
+    @media (min-width: 900px) { #transport-software .prod-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; } }
+
+
+    /* Auto-playing screenshot sliders (2 s per image) */
+    .prod-media { position: relative; }
+    .pm-slider { position: absolute; inset: 0; touch-action: pan-y; }
+    .pm-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s linear .35s; }
+    .pm-slide.pm-contain { object-fit: cover; object-position: center top; padding: 0; }
+    .pm-slide.active { opacity: 1; visibility: visible; transition: opacity .35s ease, visibility 0s; }
+    .pm-dots { position: absolute; left: 50%; bottom: 8px; z-index: 2; display: flex; gap: 2px; padding: 2px 6px; transform: translateX(-50%); border-radius: 999px; background: rgba(16,20,18,.55); }
+    .pm-dot { display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+    .pm-dot::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.55); transition: background .2s ease, transform .2s ease; }
+    .pm-dot.active::after { background: var(--spark); transform: scale(1.25); }
+    .pm-dot:focus-visible { outline: 2px solid #FFF; outline-offset: -2px; border-radius: 50%; }
+    @media (prefers-reduced-motion: reduce) { .pm-slide, .pm-slide.active { transition: none; } }
+    @media (max-width: 899px) {
+      .prod-media { max-width: 560px; }
+      #transport-software .prod-media { aspect-ratio: 4 / 3; max-width: none; }
+      #gsm-monitoring .prod-media { aspect-ratio: 5 / 4; max-width: none; }
+    }
+    
+    /* Detail blocks */
+    .detail { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--rule); }
+    .detail > h3 { margin: 0 0 18px; }
+    .steps { list-style: none; counter-reset: st; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 0 0 44px; padding: 0; }
+    .steps li { counter-increment: st; padding: 18px; border: 1px solid #E4E6E3; border-radius: 12px; background: #FFF; color: var(--stone); font-size: 15px; line-height: 1.5; }
+    .steps li::before { content: counter(st); display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 50%; background: var(--graphite); color: #FFF; font: 600 14px 'Outfit', Arial, sans-serif; }
+    .steps strong { display: block; margin-bottom: 4px; color: var(--graphite); font-size: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 16px; margin-bottom: 44px; }
+    .card { padding: 22px; border: 1px solid #E4E6E3; border-top: 3px solid var(--spark); border-radius: 12px; background: #FFF; }
+    .card h4 { margin: 0 0 8px; font: 600 19px/1.3 'Outfit', Arial, sans-serif; }
+    .card p { margin: 0; color: var(--stone); font-size: 15px; line-height: 1.6; }
+    .tbl-wrap { overflow-x: auto; margin-bottom: 36px; border: 1px solid #E4E6E3; border-radius: 12px; background: #FFF; }
+    .tbl-wrap table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 15px; }
+    .tbl-wrap th { padding: 12px 16px; background: var(--graphite); color: #FFF; font-size: 13px; letter-spacing: .04em; text-align: left; }
+    .tbl-wrap td { padding: 12px 16px; border-top: 1px solid #E4E6E3; color: var(--stone); line-height: 1.5; vertical-align: top; }
+    .tbl-wrap td:first-child { color: var(--graphite); font-weight: 600; }
+    .note { margin: -22px 0 36px; color: var(--stone); font-size: 14px; }
+
+    /* Card hover */
+    .card, .steps li { transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+    .card:hover, .steps li:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(16,20,18,.10); border-color: rgba(20,181,87,.45); }
+    @media (prefers-reduced-motion: reduce) { .card, .steps li { transition: none; } .card:hover, .steps li:hover { transform: none; } }
+
+    /* Closing call to action */
+    .cta { background: var(--graphite); color: #FFF; }
+    .cta .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding-top: 72px; padding-bottom: 72px; }
+    .cta h2 { margin: 0 0 10px; color: #FFF; }
+    .cta p { margin: 0; max-width: 620px; color: #B4B4B4; font-size: 17px; line-height: 1.6; }
+    .cta p a { color: #FFF; }
+    .cta p a:hover { color: var(--spark); }
+    .btn-green { display: inline-block; padding: 14px 30px; border-radius: 999px; background: var(--spark); color: var(--graphite); font-weight: 700; text-decoration: none; }
+    .btn-green:hover { background: #FFF; color: var(--graphite); transform: translateY(-1px); }
+
+    /* Footer */
+    footer { background: var(--graphite); color: #B4B4B4; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; padding-top: 40px; padding-bottom: 40px; }
+    footer img { width: 140px; height: 35px; object-fit: contain; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 14px; }
+    footer nav a { color: #B4B4B4; text-decoration: none; }
+    footer nav a:hover { color: #FFF; }
+    footer p { margin: 0; font-size: 14px; }
+
+    @media (max-width: 899px) {
+      section { scroll-margin-top: 74px; }
+      .site-header .wrap { flex-wrap: nowrap; padding-top: 10px; padding-bottom: 10px; gap: 12px; }
+      .logo img { width: 130px; height: 34px; }
+      .spacer { height: 65px; }
+      .nav-toggle { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; flex: 0 0 auto; width: 44px; height: 44px; padding: 0; background: transparent; border: 1px solid #E4E6E3; border-radius: 10px; cursor: pointer; }
+      .nav-toggle span { display: block; width: 20px; height: 2px; border-radius: 2px; background: var(--graphite); transition: transform .2s ease, opacity .2s ease; }
+      html.nav-open .nav-toggle span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      html.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+      html.nav-open .nav-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+      .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; padding: 4px 20px 20px; background: #FFF; border-bottom: 1px solid #E4E6E3; box-shadow: 0 16px 32px rgba(16,20,18,.10); max-height: calc(100vh - 66px); max-height: calc(100dvh - 66px); overflow-y: auto; }
+      html.nav-open .site-nav { display: flex; }
+      .site-nav a { display: block; padding: 15px 4px; font-size: 16px; border-bottom: 1px solid #E4E6E3; }
+      .site-nav .nav-cta { margin-top: 16px; padding: 14px 22px; text-align: center; border-bottom: 0; }
+      .prod-grid, .prod.flip .prod-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .prod.flip .prod-media { order: 0; }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      .page-hero .wrap { padding-top: 36px; padding-bottom: 44px; }
+      .lead { font-size: 18px; }
+      .prod .wrap, .cta .wrap { padding-top: 52px; padding-bottom: 52px; }
+      .detail { margin-top: 40px; padding-top: 32px; }
+      .cta .btn-green { width: 100%; text-align: center; }
+    }
+  
+    /* ---- Product page top bar: Back (left) / product tabs / Previous + Next (right) ---- */
+    .topbar { background: var(--mist); border-bottom: 1px solid #E4E6E3; }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+    .tb-group { display: flex; align-items: center; gap: 10px; }
+    .tb-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border: 1px solid #D5D8D4; border-radius: 999px; background: #FFF; color: var(--graphite); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .tb-btn:hover { border-color: var(--spark); color: var(--forest); transform: translateY(-1px); }
+    .tb-btn.solid { background: var(--graphite); border-color: var(--graphite); color: #FFF; }
+    .tb-btn.solid:hover { background: var(--forest); border-color: var(--forest); color: #FFF; }
+    .tb-btn.off { opacity: .4; pointer-events: none; }
+    .tb-count { color: var(--stone); font-size: 13px; font-weight: 600; }
+    .prodtabs { background: #FFF; border-bottom: 1px solid #E4E6E3; }
+    .prodtabs .wrap { display: flex; gap: 8px; padding-top: 12px; padding-bottom: 12px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .ptab { flex: 0 0 auto; padding: 9px 18px; border: 1px solid #D5D8D4; border-radius: 999px; background: #FFF; color: var(--graphite); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    .ptab:hover { border-color: var(--spark); color: var(--forest); }
+    .ptab.active { background: var(--graphite); border-color: var(--graphite); color: #FFF; pointer-events: none; }
+    @media (max-width: 640px) {
+      .tb-count { display: none; }
+      .tb-btn { padding: 9px 14px; font-size: 13px; }
+      .tb-group { gap: 8px; }
+    }
+
+    /* ---- Product images: show the whole picture, no zoom/crop ---- */
+    .prod .prod-media { height: auto !important; aspect-ratio: var(--ar, 1 / 1) !important; max-width: none; background: var(--mist); }
+    .prod .pm-slide, .prod .pm-slide.pm-contain { object-fit: contain !important; object-position: center center !important; padding: 14px 14px 38px; background: var(--mist); }
+    @media (min-width: 900px) { .prod .prod-grid { align-items: center; } }
+
+
+    /* ---- Fit images: whole picture visible, no crop/zoom, no empty bands (blurred copy fills the frame) ---- */
+    .prod .prod-media { overflow: hidden; background: #E9ECEA; }
+    .prod .pm-slide, .prod .pm-slide.pm-contain { padding: 0 !important; background: transparent !important; object-fit: contain !important; object-position: center center !important; z-index: 1; }
+    .pm-bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); max-width: none; object-fit: cover; filter: blur(24px) saturate(1.15); opacity: 0; transition: opacity .35s ease; z-index: 0; pointer-events: none; }
+    .pm-bg.active { opacity: .85; }
+    .pm-dots { z-index: 3; }
+
+    /* ---- Workflow diagrams from the user manuals ---- */
+    .flow { margin: 0 0 36px; }
+    .flow-scroll { overflow-x: auto; padding: 22px; border: 1px solid #E4E6E3; border-radius: 14px; background: #FFF; box-shadow: 0 12px 32px rgba(16,20,18,.05); }
+    .flow img { display: block; width: 100%; height: auto; margin: 0 auto; max-width: 1100px; }
+    .flow.narrow img { max-width: 860px; }
+    .flow figcaption { margin-top: 12px; text-align: center; color: var(--stone); font-size: 14px; line-height: 1.5; }
+    .flow-hint { display: none; margin: 8px 0 0; text-align: center; color: var(--stone); font-size: 13px; }
+    .flow-note { margin: -8px 0 16px; color: var(--stone); font-size: 15px; line-height: 1.6; max-width: 760px; }
+    @media (max-width: 700px) { .flow-scroll { padding: 14px; } .flow img { min-width: 640px; } .flow-hint { display: block; } }
+    /* ---- Detailed flow diagrams ---- */
+    .dgm { margin: 0 0 36px; padding: 28px 22px; border: 1px solid #E4E6E3; border-radius: 14px; background: #FFF; box-shadow: 0 12px 32px rgba(16,20,18,.05); }
+    .dgm ol, .dgm ul { list-style: none; margin: 0; padding: 0; }
+    .flowline { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 34px; }
+    .flowline li { position: relative; display: flex; flex-direction: column; border: 2px solid #101828; border-radius: 12px; background: #FFF; }
+    .flowline b { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 9px 9px 0 0; background: #101828; color: #FFF; font: 600 16px/1.3 'Outfit', Arial, sans-serif; }
+    .flowline b i { flex: 0 0 26px; height: 26px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #FFF; color: #101828; font-style: normal; font-size: 13px; }
+    .flowline li:nth-child(even) { border-color: #0B7A3D; }
+    .flowline li:nth-child(even) b { background: #0B7A3D; }
+    .flowline span { padding: 12px 14px 14px; color: var(--stone); font-size: 14px; line-height: 1.55; }
+    /* arrows */
+    .flowline li:not(:last-child)::after { content: ''; position: absolute; width: 10px; height: 10px; border: solid #7C8590; border-width: 3px 3px 0 0; top: calc(50% - 7px); right: -24px; transform: rotate(45deg); }
+    .branch { display: flex; flex-direction: column; align-items: center; }
+    .branch::before, .hub::after { content: ''; width: 3px; height: 26px; background: #7C8590; }
+    .hub { display: flex; flex-direction: column; align-items: center; }
+    .hub strong { padding: 11px 22px; border-radius: 999px; background: #101828; color: #FFF; font: 600 16px 'Outfit', Arial, sans-serif; }
+    .branch ul { align-self: stretch; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+    .branch li { position: relative; padding: 24px 6px 0; }
+    .branch li::before { content: ''; position: absolute; top: 0; left: 0; right: 0; border-top: 3px solid #7C8590; }
+    .branch li:first-child::before { left: 50%; }
+    .branch li:last-child::before { right: 50%; }
+    .branch li::after { content: ''; position: absolute; top: 0; left: calc(50% - 1.5px); width: 3px; height: 24px; background: #7C8590; }
+    .branch li > div { height: 100%; padding: 14px 12px; border: 1px solid #CFE3D6; border-top: 3px solid var(--spark); border-radius: 10px; background: #F3F9F5; }
+    .branch b { display: block; margin-bottom: 6px; font: 600 16px/1.3 'Outfit', Arial, sans-serif; }
+    .branch span { display: block; color: var(--stone); font-size: 13.5px; line-height: 1.5; }
+    @media (min-width: 900px) {
+      /* 6 steps run as a snake: 1-2-3, down, then 4-5-6 right to left */
+      .flowline.snake li:nth-child(4) { grid-area: 2 / 3; }
+      .flowline.snake li:nth-child(5) { grid-area: 2 / 2; }
+      .flowline.snake li:nth-child(6) { grid-area: 2 / 1; }
+      .flowline.snake li:nth-child(3)::after { top: auto; bottom: -22px; right: calc(50% - 5px); transform: rotate(135deg); }
+      .flowline.snake li:nth-child(4)::after, .flowline.snake li:nth-child(5)::after { right: auto; left: -24px; transform: rotate(-135deg); }
+    }
+    @media (max-width: 899px) {
+      .dgm { padding: 18px 14px; }
+      .flowline { grid-template-columns: minmax(0, 1fr); }
+      .flowline li:not(:last-child)::after { top: auto; bottom: -22px; right: calc(50% - 5px); transform: rotate(135deg); }
+      .branch ul { grid-template-columns: minmax(0, 1fr); gap: 12px; padding-top: 0; }
+      .branch li { padding: 0; }
+      .branch li::before, .branch li::after { display: none; }
+    }
+</style>
+  <link rel="stylesheet" href="./nav-menu.css?v=9">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="index.html" aria-label="tibe innovations home"><img src="./assets/tibe-logo-primary.png" alt="tibe innovations"></a>
+      <button type="button" class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html#key-numbers">About</a>
+        <div class="nav-products">
+        <a href="index.html#catalogue">Products</a>
+        <div class="mega">
+        <div class="mega-list">
+        <a class="mega-all" href="index.html#catalogue">All products</a>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#solar-lighting">Solar and outdoor lighting</a>
+        <div class="mega-sub mega-sub-list mega-sub-solar"><div class="mega-col mega-col-areas"><a href="index.html#area-ssl-drivers">Solar street light drivers</a><a href="index.html#area-home-chargers">Home-light solar chargers</a><a href="index.html#area-inverter-drivers">Inverter outdoor light drivers</a><a href="index.html#area-smart-drivers">Smart street light drivers</a><a href="index.html#ssl-tool-info">Solar Street Light tool</a></div><div class="mega-col mega-col-products">
+        <div class="mega-topic"><a href="index.html#cat-mppt">Solar charge controllers: MPPT</a><div class="mega-models"><a href="index.html#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a><a href="index.html#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a><a href="index.html#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a><a href="index.html#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a><a href="index.html#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a><a href="index.html#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a><a href="index.html#product-TIB-SLD-AC-60">TIB-SLD-AC-60</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-pwm">Solar charge controllers: PWM</a><div class="mega-models"><a href="index.html#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a><a href="index.html#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a><a href="index.html#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-backup">Backup and hybrid lights</a><div class="mega-models"><a href="index.html#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a><a href="index.html#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a><a href="index.html#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-smart">Smart control and connectivity</a><div class="mega-models"><a href="index.html#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a><a href="index.html#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a><a href="index.html#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a></div></div>
+        <div class="mega-topic"><a href="index.html#cat-aio">All-in-one solar street lights</a><div class="mega-models"><a href="index.html#product-TIB-AIO-10-6">TIB-AIO-10-6</a><a href="index.html#product-TIB-AIO-15-12">TIB-AIO-15-12</a><a href="index.html#product-TIB-AIO-20-18">TIB-AIO-20-18</a></div></div>
+        </div></div>
+        </div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#power-backup-ev">Power backup and EV charging</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="index.html#pb-ev-charger">2-wheeler EV chargers</a>
+        <a href="index.html#pb-router-ups">Router UPS driver card</a>
+        <a href="index.html#pb-computer-ups">High-efficiency computer UPS</a>
+        </div></div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#medical-wellness">Medical and wellness</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="index.html#mw-spirometer">Spirometer</a>
+        <a href="index.html#mw-haemoglobin">Haemoglobin meter</a>
+        <a href="index.html#mw-tija-tens">Tija* wearable TENS device</a>
+        </div></div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#iot-software">IoT and software</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="iot-bluetooth.html">Bluetooth home automation</a>
+        <a href="iot-gsm.html">GSM remote monitoring and logging</a>
+        <a href="iot-tms.html">Transport management software</a>
+        </div></div>
+        <div class="mega-item has-sub">
+        <a class="mega-parent" href="index.html#test-production">Test and production</a>
+        <div class="mega-sub mega-sub-list">
+        <a href="index.html#tp-ac-burn-in">Programmable AC burn-in source</a>
+                    <a href="index.html#tp-aging-racks">Aging and life test racks</a>
+                    <a href="index.html#tp-pcb-jigs">PCB testing jigs</a>
+        </div></div>
+        </div>
+        <div class="mega-cat">
+        <div class="mega-groups">
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-mppt">Solar charge controllers: MPPT</a>
+        <a href="index.html#product-TIB-SSL-M30-12-3V">TIB-SSL-M30-12-3V</a>
+        <a href="index.html#product-TIB-SSL-M75-18">TIB-SSL-M75-18</a>
+        <a href="index.html#product-TIB-SSL-M100-40">TIB-SSL-M100-40</a>
+        <a href="index.html#product-TIB-SSL-M150-90">TIB-SSL-M150-90</a>
+        <a href="index.html#product-TIB-SSL-M250-120">TIB-SSL-M250-120</a>
+        <a href="index.html#product-TIB-SSL-M330-180-24V">TIB-SSL-M330-180-24V</a><a href="index.html#product-TIB-SLD-AC-60">TIB-SLD-AC-60</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-pwm">Solar charge controllers: PWM</a>
+        <a href="index.html#product-TIB-SSL-P5-24">TIB-SSL-P5-24</a>
+        <a href="index.html#product-TIB-SSL-P5-30">TIB-SSL-P5-30</a>
+        <a href="index.html#product-TIB-SSL-P15-80">TIB-SSL-P15-80</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-backup">Backup and hybrid lights</a>
+        <a href="index.html#product-TIB-BUL-1S-15">TIB-BUL-1S-15</a>
+        <a href="index.html#product-TIB-BUL-C5-60">TIB-BUL-C5-60</a>
+        <a href="index.html#product-TIB-BUL-C5-60-I">TIB-BUL-C5-60-I</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-smart">Smart control and connectivity</a>
+        <a href="index.html#product-TIB-CTL-AST-R">TIB-CTL-AST-R</a>
+        <a href="index.html#product-TIB-COM-GSM-2G">TIB-COM-GSM-2G</a>
+        <a href="index.html#product-TIB-COM-GSM-4G">TIB-COM-GSM-4G</a>
+        </div>
+        <div class="mega-col">
+        <a class="mega-group" href="index.html#cat-aio">All-in-one solar street lights</a>
+        <a href="index.html#product-TIB-AIO-10-6">TIB-AIO-10-6</a>
+        <a href="index.html#product-TIB-AIO-15-12">TIB-AIO-15-12</a>
+        <a href="index.html#product-TIB-AIO-20-18">TIB-AIO-20-18</a>
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        <a href="index.html#clients-partners">Clients</a>
+        <a href="index.html#our-team">Our Team</a>
+        <a href="index.html#contact-form" class="nav-cta">Send an enquiry</a>
+      </nav>
+    </div>
+  </header>
+  <div class="spacer"></div>
+
+  <main>
+    <div class="topbar"><div class="wrap"><a class="tb-btn" href="index.html#iot-transport-software"><span aria-hidden="true">&larr;</span> Back</a><div class="tb-group"><span class="tb-count">3 of 3</span><a class="tb-btn" href="iot-gsm.html" rel="prev" title="GSM remote monitoring and logging"><span aria-hidden="true">&larr;</span> Previous</a><span class="tb-btn solid off" aria-disabled="true">Next <span aria-hidden="true">&rarr;</span></span></div></div></div>
+
+    <section class="prod" id="transport-software">
+      <div class="wrap">
+        <div class="prod-grid">
+          <div>
+            <p class="eyebrow">Transport and fleet logistics</p>
+            <h2>Transport management software<span class="dot">.</span></h2>
+            <p class="desc">A server-based web portal to manage trips, billing and fleet in one place.</p>
+            <h3>Key features</h3>
+            <ul class="features">
+              <li>Live dashboard</li>
+              <li>LR booking and POD tracking</li>
+              <li>GST billing and accounts</li>
+              <li>Vehicle and driver management</li>
+              <li>Role-based secure login</li>
+            </ul>
+            <a class="doc" href="./manuals/TMS_User_Manual.pdf?v=20261214-2" target="_blank" rel="noopener">
+              <img src="./assets/products/qr-man-4.png?v=20261214-2" alt="QR code: TMS guide" loading="lazy">
+              <span><strong>TMS guide (PDF)</strong><small>Scan the QR code or tap to open</small></span>
+            </a>
+          </div>
+          <div class="prod-media" style="--ar: 16 / 10"><div class="pm-slider" role="group" aria-roledescription="carousel" aria-label="TMS portal screens"><img class="pm-slide active pm-contain" src="./assets/tms-dashboard.jpg?v=20261214-3" alt="Transport management software dashboard"><img class="pm-slide pm-contain" src="./assets/iot/tms-fig5-permissions.jpg?v=20261214-3" alt="TMS portal: edit user permission matrix"><img class="pm-slide pm-contain" src="./assets/iot/tms-fig7-customers.jpg?v=20261214-3" alt="TMS portal: customer management list"><img class="pm-slide pm-contain" src="./assets/iot/tms-fig8-lr-transactions.jpg?v=20261214-3" alt="TMS portal: LR transactions register"><img class="pm-slide pm-contain" src="./assets/iot/tms-fig9-add-lr.jpg?v=20261214-3" alt="TMS portal: add LR transaction form"><div class="pm-dots"><button type="button" class="pm-dot active" aria-label="Show image 1 of 5"></button><button type="button" class="pm-dot" aria-label="Show image 2 of 5"></button><button type="button" class="pm-dot" aria-label="Show image 3 of 5"></button><button type="button" class="pm-dot" aria-label="Show image 4 of 5"></button><button type="button" class="pm-dot" aria-label="Show image 5 of 5"></button></div></div></div>
+        </div>
+
+        <div class="detail"><h3>How it works</h3><div class="dgm"><ol class="flowline snake"><li><b><i>1</i>Set up users</b><span>The administrator creates accounts and decides what each role can see and do.</span></li><li><b><i>2</i>Secure login</b><span>Users sign in with username, password and their branch office.</span></li><li><b><i>3</i>Add master data</b><span>Record customers, vendors, consignors, vehicles and drivers.</span></li><li><b><i>4</i>Book and dispatch</b><span>Create the lorry receipt (LR), print the load slip and track the trip status.</span></li><li><b><i>5</i>POD and billing</b><span>Upload proof of delivery, raise GST invoices and process vendor payments.</span></li><li><b><i>6</i>Close the books</b><span>Review vehicle profit and loss, driver advances and journal voucher approvals.</span></li></ol><div class="branch"><div class="hub"><strong>What’s inside the TMS</strong></div><ul style="--n:6"><li><div><b>Operations</b><span>Customers, vendors, lorry receipts, proof of delivery and trip status.</span></div></li><li><div><b>Accounts and billing</b><span>Customer, vendor and supplier billing, and dispute tickets.</span></div></li><li><div><b>Demand and supply</b><span>Lane directories, vendor quotations and sales leads.</span></div></li><li><div><b>Fleet control</b><span>Vehicles, drivers, settlements, tyres, maintenance and profit and loss.</span></div></li><li><div><b>Master data</b><span>Users, branches, vehicle types and expense heads, for administrators only.</span></div></li><li><div><b>Journal vouchers</b><span>Money transfers between users, with admin approval.</span></div></li></ul></div></div></div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap">
+        <div>
+          <h2>Have an IoT or software requirement?</h2>
+          <p>Tell us what you need and our team will get back to you. You can also see our <a href="index.html#test-production">test and production equipment</a>.</p>
+        </div>
+        <a class="btn-green" href="index.html#contact-form">Send an enquiry</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <img src="./assets/tibe-logo-reversed.png?v=20261214-2" alt="tibe innovations">
+      <nav aria-label="Footer">
+        <a href="index.html#key-numbers">About</a>
+        <a href="index.html#catalogue">Products</a>
+        <a href="index.html#clients-partners">Clients</a>
+        <a href="index.html#our-team">Our Team</a>
+        <a href="index.html#contact-form">Contact</a>
+      </nav>
+      <p>&copy; 2026 tibe innovations &middot; www.tibeipower.com</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement, btn = document.querySelector('.nav-toggle');
+      function setNav(open) {
+        root.classList.toggle('nav-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      btn.addEventListener('click', function () { setNav(!root.classList.contains('nav-open')); });
+      document.querySelectorAll('.site-nav a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+      window.addEventListener('resize', function () { if (window.innerWidth > 899) setNav(false); });
+    })();
+  </script>
+
+
+  <script>
+    (function () {
+      var DELAY = 2000;
+      document.querySelectorAll('.pm-slider').forEach(function (box) {
+        var slides = box.querySelectorAll('.pm-slide'), dots = box.querySelectorAll('.pm-dot');
+        if (slides.length < 2) return;
+        var i = 0, timer = null, held = false;
+        function show(n) {
+          slides[i].classList.remove('active'); dots[i].classList.remove('active');
+          i = (n + slides.length) % slides.length;
+          slides[i].classList.add('active'); dots[i].classList.add('active');
+        }
+        function stop() { if (timer) { clearInterval(timer); timer = null; } }
+        function start() { stop(); if (!held && !document.hidden) timer = setInterval(function () { show(i + 1); }, DELAY); }
+        dots.forEach(function (d, n) { d.addEventListener('click', function () { show(n); start(); }); });
+        box.addEventListener('mouseenter', function () { held = true; stop(); });
+        box.addEventListener('mouseleave', function () { held = false; start(); });
+        box.addEventListener('focusin', function () { held = true; stop(); });
+        box.addEventListener('focusout', function () { held = false; start(); });
+        var x0 = null;
+        box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener('touchend', function (e) {
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0; x0 = null;
+          if (Math.abs(dx) > 40) { show(i + (dx < 0 ? 1 : -1)); }
+          start();
+        }, { passive: true });
+        document.addEventListener('visibilitychange', start);
+        start();
+      });
+    })();
+  </script>
+
+  <script>
+    /* Blurred backdrop behind each slide so the frame is always filled without cropping the picture */
+    (function () {
+      document.querySelectorAll('.pm-slider').forEach(function (box) {
+        box.querySelectorAll('.pm-slide').forEach(function (s) {
+          var bg = document.createElement('img');
+          bg.className = 'pm-bg' + (s.classList.contains('active') ? ' active' : '');
+          bg.src = s.getAttribute('src'); bg.alt = ''; bg.setAttribute('aria-hidden', 'true');
+          s.parentNode.insertBefore(bg, s);
+          new MutationObserver(function () { bg.classList.toggle('active', s.classList.contains('active')); })
+            .observe(s, { attributes: true, attributeFilter: ['class'] });
+        });
+      });
+    })();
+  </script>
+<script src="./nav-menu.js?v=1"></script>
+<script src="./nav-position.js?v=7"></script>
+<script src="./contact-widgets.js?v=3"></script>
+</body>
+</html>
